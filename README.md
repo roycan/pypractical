@@ -92,7 +92,8 @@ PyPractical/
 ├── Family-080-Abstraction/               (SG 12)
 ├── Family-090-Relationships-Association/ (SG 6)
 ├── Family-100-Relationships-Composition/ (SG 7)
-└── Family-130-SOLID-Single-Responsibility/ (SG 27)
+├── Family-130-SOLID-Single-Responsibility/ (SG 27)
+└── Family-190-OOP-From-Scratch-Bridge/ (from-scratch formative practice)
 ```
 
 Each family contains 3-4 equivalent practical assessments (same concept and
@@ -137,6 +138,19 @@ Run any suite with `python3 -m unittest tests` from inside the problem folder.
 ## Round 3 — Data Handling (planned)
 
 Reading and writing data (SG 18 text files -> 19 analysis -> 20 JSON).
+
+## Round 5 — OOP From-Scratch Bridge Practices (started)
+
+**Started 2026-12-19:** `Family-190-OOP-From-Scratch-Bridge` — four
+non-isomorphic **formative practice** problems that bridge scaffolded
+fill-in exercises and independent OOP implementation: `01-Thermostat`
+(encapsulation), `02-Person-Teacher` (inheritance), `03-City-Commute`
+(duck-typing polymorphism) and `04-Notifications` (abstraction). Each
+publishes class names, construction calls and observable behavior only —
+the starter carries no class and no signatures — under the new SPEC-005 §2b
+practice-problem shape. These are practice activities, not band
+assessments: no capability band is assigned, no band definition changes,
+and no existing family changes. 30 tests total (8 / 7 / 8 / 7).
 
 ---
 

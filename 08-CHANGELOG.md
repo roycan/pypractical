@@ -129,6 +129,99 @@ YYYY-MM-DD
 
 # Actual Releases
 
+## Version 0.6.0 — Family 190 OOP From-Scratch Bridge Practices
+
+Release Date:
+
+2026-12-19
+
+### Added
+
+* `Family-190-OOP-From-Scratch-Bridge/` — new formative practice family
+  (owner decision): four non-isomorphic problems that bridge scaffolded
+  template-filling exercises and independent OOP implementation. One shared
+  practice objective — *author class(es) from scratch against a
+  behavior-only statement* — applied in four concept contexts; the family
+  does not claim isomorphism (Family 150 precedent). These are practice
+  activities, not band assessments: no band is assigned and no band
+  definition or existing family assignment changes.
+* `01-Thermostat` (encapsulation, 8 tests): default 22, range 10–35
+  inclusive, read-only `temperature` property (`AttributeError` on
+  assignment), the exact refuse-and-warn message at both write points
+  (constructor included).
+* `02-Person-Teacher` (inheritance, 7 tests): both classes written from
+  scratch; `Teacher` inherits `introduce` (identity-tested) and chains
+  with `super().__init__(name, age)`; behavior tests cannot prove the
+  super call rather than duplicated parent assignments — published
+  limitation.
+* `03-City-Commute` (duck-typing polymorphism, 8 tests): three
+  independent classes, contract-graded `commute()` (tested with a
+  test-defined `Scooter`), required `main()` with list and loop whose
+  exact output is graded; the output test cannot prove list-and-loop
+  syntax rather than explicit calls — published limitation.
+* `04-Notifications` (abstraction, 7 tests): student-declared ABC,
+  the concrete message constructor owned by `Notification`, failure-by-design
+  `TypeError` tests, and the `__abstractmethods__` non-vacuity guard;
+  scheduled after the scaffolded sensor-abc LMS activity.
+* SPEC-005 §2b (additive): the practice-problem shape — no class skeleton
+  or signatures in the starter, published interface and behavior only,
+  structural tests limited to published concept-essential requirements;
+  revision-history row 1.3. §1–§4 otherwise unchanged.
+* Family 190 registered in `tools/verify.py` (`VALID_FAMILY_NUMBERS`,
+  `EXPECTED_FOLDERS`); root `README.md` (directory tree + new Round 5
+  section); `inceptions/context.md` (file map, numbering range, Round 5
+  row, current totals).
+
+### Verified
+
+* Shipped CPython suites: **8 / 7 / 8 / 7 = 30/30** passing.
+* Whole-run injected Brython probe (vendored runtime; runner template
+  extracted from `k-upp_lms/public/js/brython-runner.js`; 12 variants):
+  every reference variant **all-pass** (8, 7, 8, 7); every unfilled
+  starter reports one `NameError` per test (8/7/8/7); classic wrong
+  variants match CPython exactly — `no_validation` **4**,
+  `no_inheritance` **5**, `hardcoded_commute` **1**, `concrete_base`
+  **3**. Server log shows repeated `GET /solution.py … 404`, so the
+  injected namespace, not a served file, was graded.
+* Mutation matrix: **16 variants** (4 unfilled starters + 12 wrong),
+  every one fails at least one test, each attributed by failing test name
+  (40 failing-test attributions + 4 suite-level import failures).
+  Three documented limitation variants pass all tests **by design** and
+  record the accepted limitations: `L1_no_super_duplicates_parent`,
+  `L2_main_without_list_loop`, `L3_child_rewrites_init`.
+* Independent value verification: contract-derived expected output ==
+  problem.md Example fence == `solution.py` stdout for all four; the 01
+  rule swept across boundary values (−5…100, sets at 10/20/35 ×
+  −5…50) and 02–04 templates checked with multiple names/messages;
+  published numbers (default 22, range 10–35, demo drivers) cross-checked
+  against the statement text.
+* Constructor byte checks: `super().__init__(name, age)` =
+  `737570657228292e5f5f696e69745f5f286e616d652c2061676529` present in
+  02's `problem.md`, `solution.py` and `teacher_notes.md` (and the family
+  README); zero occurrences of `super().init(`, `def init(`,
+  `Person.init(`, `Teacher.init(` anywhere in Family 190; `def __init__`
+  counts 1 / 2 / 3 / 1 across the four solutions.
+* Gate P `190/01`–`190/04` **PASS** · Gate R **PASS** · Gate ALL
+  **67 | 67 PASS | 0 FAIL** · `run_all_tests.sh` **67 folders / 758
+  tests** · verifier self-tests **22/22** · worked-example lint **PASS
+  on all four**.
+* Baseline delta: 63 → **67** problem folders, 728 → **758** test methods
+  (+4 folders, +30 tests).
+
+### Status
+
+* `classroom_tested: false`. **No logged-in K-Upp or classroom
+  verification has been performed** — the owner verifies each activity by
+  hand in the actual LMS as it is entered. Difficulty 3/5 is provisional.
+* Outstanding owner-side correction (k-upp_lms repo, out of scope here):
+  `plans/sensor-abc-activity.md` line 493 ships the vacuous
+  `assertRaises(TypeError, Sensor, msg=…)` form; fix before that
+  scaffolded activity is used.
+* Staging note: `43-oop-class-spec.md` (§2b) is **not** part of the
+  Family 190 commit — the file also carries pre-existing uncommitted
+  §2/§2a work, so safe separation of the two changes is not possible; it
+  stays unstaged for the owner to stage with his spec work.
+
 ## Version 0.3.0 — Family 055 Encapsulation + Inheritance Exam Family
 
 Release Date:

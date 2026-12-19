@@ -1,0 +1,15 @@
+title: Thermostat
+family: OOP From-Scratch Bridge Practices
+difficulty: 3/5
+estimated_time: 12 minutes
+language: Python
+concepts:
+  - encapsulation
+  - private attributes
+  - properties
+  - input validation
+  - classes
+  - objects
+grading: automatic unittest
+classroom_tested: false
+version: 1.0

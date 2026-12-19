@@ -35,7 +35,9 @@ Key facts:
   the `Family-055-Encapsulation-Inheritance` integration exam family (SG 8 + SG 9 in one
   problem), including a NON-isomorphic practice extension (`05-Race-Car`) that interlocks
   inheritance + encapsulation — 55 problem folders, 665 tests green. See Section 23 for
-  progress.
+  progress. Round 5 (2026-12-19) added `Family-190-OOP-From-Scratch-Bridge` — four
+  from-scratch formative practice problems, 30 tests; current totals: 67 problem folders,
+  758 tests green (verified by `tools/verify.py all` and `./run_all_tests.sh`).
 
 ---
 
@@ -121,6 +123,13 @@ All links are relative from `inceptions/` (hence the `../` prefix).
   and outcome (task scorecard + results)
 - [`plans/family-055-encapsulation-inheritance-plan.md`](../plans/family-055-encapsulation-inheritance-plan.md)
   — Round 2.5 plan (renumber + Family 055; per-task feasibility/confidence scorecard)
+- [`Family-190-OOP-From-Scratch-Bridge/`](../Family-190-OOP-From-Scratch-Bridge/README.md)
+  — **OOP From-Scratch Bridge Practices** (created 2026-12-19). Four
+  non-isomorphic formative practice problems (Thermostat, Person-Teacher,
+  City-Commute, Notifications) under the SPEC-005 §2b behavior-led shape:
+  the starter carries no class or signatures, the statement publishes
+  interface and behavior, and students write the classes from scratch.
+  Practice activities, not band assessments. 30 tests (8/7/8/7)
 - `examples/` — legacy pre-spec snippets (parking-garage, internet-cafe, tv-recording);
   kept as-is, superseded by the canonical `Family-NN/` versions
 
@@ -533,7 +542,7 @@ Documented known issues — be aware of these when working in the repo:
    are NOT compliant (they use `pass` and lack the test import/guard) — treat the
    `Family-NN/` versions as canonical.
 7. **Family numbering (Round 2.5, 2026-10-14):** family folders use zero-padded x10
-   numbers (`Family-010-Minimum-Cost` ... `Family-130-SOLID-Single-Responsibility`) with
+   numbers (`Family-010-Minimum-Cost` ... `Family-190-OOP-From-Scratch-Bridge`) with
    gap numbers reserved for integration families (`Family-055-Encapsulation-Inheritance`).
    Prose uses the same 3-digit numbers ("Family 055", "Family 050"). Enforced by
    `python3 tools/verify.py renumber`. Historical `plans/` records and CHANGELOG history
@@ -641,6 +650,7 @@ flowchart TD
 | Round 1 — Foundation | SPEC-005 addendum + 2 canonical references (function + OOP); Google docstrings standardized | ✅ Complete (2026-08-02); 26/26 tests pass |
 | Round 2 — OOP families | Scale OOP families in dependency order (SG 3 → 4 → 5 → 8 → 9 → 10 → 11 → 12 → 6 → 7 → 27); ~3-4 isomorphic problems each | ✅ Complete (2026-08-03); 40 problems, 473 tests, all green; see `plans/round-2-oop-families-plan.md` |
 | Round 3 — Data handling | SG 18 (files) → 19 (analysis) → 20 (JSON); needs a file-I/O fixture pattern | ⏳ Not started |
+| Round 5 — OOP from-scratch practice | Bridge practices: write the classes from scratch against behavior-only statements (SPEC-005 §2b) | ✅ Complete (2026-12-19) — Family 190 (4 problems, 30 tests: 8/7/8/7); formative practice, not band assessments |
 
 > **Round 2 outcome:** 40 problems (1 function reference + 39 OOP), 240 files, 473 tests — all pass via `python3 -m unittest tests` in every folder. Families were renumbered to match teaching order: Family-020-Intro-OOP now covers SG 3, and the TV Recorder moved to Family-030-Classes-and-Objects. The `tests.py` main guards are commented out for LMS compatibility (verify with `python3 -m unittest tests`).
 

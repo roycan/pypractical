@@ -34,7 +34,7 @@ from check_examples import extract_example_section, extract_expected, normalize
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMP_WORK = os.path.join(REPO_ROOT, "temp", "verify-work")
 
-VALID_FAMILY_NUMBERS = {10, 20, 30, 40, 50, 55, 60, 70, 80, 90, 100, 110, 120, 130}
+VALID_FAMILY_NUMBERS = {10, 20, 30, 40, 50, 55, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 180, 190}
 
 EXPECTED_FOLDERS = [
     "Family-010-Minimum-Cost",
@@ -50,6 +50,7 @@ EXPECTED_FOLDERS = [
     "Family-110-Relationships-Dependency",
     "Family-120-Relationships-Aggregation",
     "Family-130-SOLID-Single-Responsibility",
+    "Family-190-OOP-From-Scratch-Bridge",
 ]
 
 OLD_FOLDERS = [
