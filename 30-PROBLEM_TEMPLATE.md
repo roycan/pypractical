@@ -176,6 +176,64 @@ Example:
 
 ---
 
+# 2B. Class-Based Variant (OOP problems — SPEC-005)
+
+For a problem whose unit of work is a class or a small set of related classes,
+sections 1, 4, 6, 7, and 8 stay exactly as written above. Inside section 2, only
+the *Parameters and Return Value* block is replaced — by the Class Specification
+below; every other part of section 2 is unchanged. Class-specific rules live in
+SPEC-005, [`43-oop-class-spec.md`](43-oop-class-spec.md):
+
+## Class Specification (replaces Parameters and Return Value)
+
+One `###` subsection per class stating its purpose and the instance variables
+it stores, including their visibility (public, `_protected`, `__private`) and
+data types.
+
+**§2b practice alternative:** for an OOP From-Scratch Bridge Practice
+(SPEC-005 §2b), each `###` subsection states the class's purpose only and does
+not list instance variables — attribute names and visibility stay with the
+student. What the statement publishes instead is specified in SPEC-005 §2b:
+every class name, the construction calls shown in the Example, every required
+method or function name with its call form and observable behavior, and the
+structural requirement essential to the target concept.
+
+## Required Methods
+
+One `###` subsection per method the student must write: signature, parameters,
+return value, and required behavior.
+
+## UML Class Diagram (only when the assessment specifies design)
+
+A Mermaid `classDiagram` fence in the problem statement, stating class names,
+attributes and visibility, data types, constructor parameter order, method
+signatures, return types, abstract methods, inheritance, associations and
+multiplicities, and property behavior where relevant.
+
+* The UML, problem statement, starter code, teacher solution, and unit tests
+  must agree.
+* The full diagram is **not** duplicated in `starter.py`; a one-line pointer
+  comment is the most a starter may carry.
+* Omit this subsection for fill-in problems whose classes are fully supplied.
+* **Textual alternative:** when the structure is simple and a diagram would add
+  no meaningful relationship or structural information, publish a precise
+  textual class contract instead of this subsection (SPEC-005 §2a). It must
+  state the class name, every attribute with visibility and data type, the
+  constructor signature, every method signature the student must write, and
+  the required observable behavior — and it carries the same agreement rule
+  with starter, solution, and tests. UML stays required where inheritance,
+  associations, multiplicities, composition, or multiple interacting classes
+  carry information.
+
+## Difficulty (class-based)
+
+Record the single `difficulty` value required by section 7, chosen with the
+multidimensional model in [`OOP_ASSESSMENT_PROGRESSION.md`](OOP_ASSESSMENT_PROGRESSION.md)
+§4: design ownership, scaffolding, state and data complexity, collaboration
+breadth, abstraction depth, and specification reading load.
+
+---
+
 # 3. Starter Code
 
 Provide starter code that includes:
@@ -186,6 +244,19 @@ Provide starter code that includes:
 * TODO comments
 
 Starter code should reduce setup time while preserving the student's opportunity to solve the problem independently.
+
+For a class-based problem, the equivalent items are: class skeletons with
+docstrings, method signatures with docstrings, TODO comments at each body the
+student writes, any supplied ABC or helper class marked `DO NOT MODIFY`, and at
+most a one-line pointer to the UML diagram (SPEC-005 §2–§3).
+
+For a §2b practice problem there is no skeleton at all (SPEC-005 §2b): the
+starter carries a module docstring, any supplied data constants, and at most a
+one-line pointer comment — no `class`, no `def`, no TODO bodies, no
+placeholders. This exception covers the empty starter only: classes and methods
+the student writes in a completed submission still carry the class and method
+docstrings required by SPEC-005 §3. General applicable style requirements
+(module docstring, no type hints, no `pass`, provided-helper rules) remain.
 
 ---
 
@@ -215,6 +286,11 @@ Recommended categories:
 * Typical cases
 * Mixed cases
 * Hidden cases
+
+For a class-based problem, add the OOP categories the objective needs —
+construction, attributes, inheritance, abstract class behavior, method
+behavior, property validation, state changes, object relationships, object
+collaboration, integration — per SPEC-004.
 
 Hidden tests should verify the published specification—not introduce new requirements.
 
@@ -320,6 +396,11 @@ Before publishing, confirm that:
 * □ Complete teacher notes
 * □ Metadata included
 * □ Revision history updated
+* □ (class-based) Design contract (UML or textual class contract), statement, starter, solution, and tests agree
+* □ (class-based) Every visibility and property decision is published
+* □ (class-based) ABC used only where the problem naturally needs one
+* □ (§2b practice) Starter has no class, def, TODO body, or placeholder; the statement publishes every class name, construction call, required call form, observable behavior, and the concept-essential structural requirement
+* □ (§2b practice) Tests assert only published structure — never the absence of unpublished structure — and never inspect source
 
 If every box can be checked with confidence, the assessment is ready for classroom use.
 
