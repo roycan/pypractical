@@ -74,7 +74,7 @@ rule (the guide asks for a screenshot; here it is a test).
 
 **Owner-side note (out of scope here):** the LMS sensor-abc plan ships a
 vacuous `assertRaises(TypeError, Sensor, msg=...)` (k-upp_lms
-`plans/sensor-abc-activity.md` line 493); that defect is an owner-side
+`k-upp_lms/plans/sensor-abc-activity.md` line 493); that defect is an owner-side
 correction in the k-upp_lms repository before that scaffolded activity is
 used. This problem's suite never uses the `msg=` call form.
 
