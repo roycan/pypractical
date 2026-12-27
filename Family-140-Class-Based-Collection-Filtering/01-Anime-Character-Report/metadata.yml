@@ -1,0 +1,24 @@
+title: Anime Character Report
+
+family: Class-Based Collection Filtering
+
+difficulty: 3/5
+
+estimated_time: 20 minutes
+
+language: Python
+
+concepts:
+  - classes
+  - objects
+  - instance variables
+  - methods
+  - lists
+  - dictionaries
+  - conditionals
+
+grading: automatic unittest
+
+classroom_tested: false
+
+version: 1.0

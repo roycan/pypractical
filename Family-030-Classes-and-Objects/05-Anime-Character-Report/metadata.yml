@@ -1,0 +1,23 @@
+title: Anime Character Report
+
+family: Classes and Objects
+
+difficulty: 2/5
+
+estimated_time: 15 minutes
+
+language: Python
+
+concepts:
+  - classes
+  - objects
+  - instance variables
+  - methods
+  - lists
+  - conditionals
+
+grading: automatic unittest
+
+classroom_tested: false
+
+version: 1.0

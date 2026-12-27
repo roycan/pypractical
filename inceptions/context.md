@@ -93,6 +93,11 @@ All links are relative from `inceptions/` (hence the `../` prefix).
 - [`README.md`](../README.md) — Main project overview (the front door)
 - [`CONTRIBUTING.md`](../CONTRIBUTING.md) — How to contribute and cultural expectations
 - [`CURRICULUM.md`](../CURRICULUM.md) — Full 6-stage curriculum journey
+- [`OOP_ASSESSMENT_PROGRESSION.md`](../OOP_ASSESSMENT_PROGRESSION.md) — OOP
+  capability bands (non-rigid), multidimensional difficulty, ABC / UML /
+  attribute-visibility / property conventions, delivery-mode classification of
+  the SG 13–SG 23 activities, and the recommended assessment order; companion
+  to SPEC-005
 - [`STYLE_GUIDE.md`](../STYLE_GUIDE.md) — Consolidated practical style guidance
 - [`PROJECT_GUIDE.md`](../PROJECT_GUIDE.md) — AI engineer operational guide
   (system-prompt-style)
@@ -123,6 +128,42 @@ All links are relative from `inceptions/` (hence the `../` prefix).
   and outcome (task scorecard + results)
 - [`plans/family-055-encapsulation-inheritance-plan.md`](../plans/family-055-encapsulation-inheritance-plan.md)
   — Round 2.5 plan (renumber + Family 055; per-task feasibility/confidence scorecard)
+- [`Family-140-Class-Based-Collection-Filtering/`](../Family-140-Class-Based-Collection-Filtering/README.md)
+  — **Band 3 collection-filtering family** (SG 18 Activity 1 adapted; created
+  2026-12-14). Students write the class from a textual class contract
+  (SPEC-005 §2a); in-memory seed, no file I/O. First assessment
+  `01-Anime-Character-Report` (8 tests)
+- [`Family-150-Class-Based-Collection-Cleaning/`](../Family-150-Class-Based-Collection-Cleaning/README.md)
+  — **Band 3 collection-cleaning family** (SG 18 Activities 2 and 3 adapted;
+  created 2026-12-17). Removal by a published data-quality criterion, each
+  removal reported, survivor order preserved; in-memory seed, no file I/O.
+  Assessments `01-Student-Data-Cleaner` (8 tests, missing-grade criterion)
+  and `02-Student-Duplicate-Remover` (8 tests, exact-record criterion) —
+  related but not isomorphic, because they grade different removal criteria
+- [`Family-160-Class-Based-Collection-Grouping/`](../Family-160-Class-Based-Collection-Grouping/README.md)
+  — **Band 3 collection-grouping family** (SG 19 Activity 2 adapted; created
+  2026-12-17). Group a class-owned collection by a published key and compute
+  the published aggregates per group, returned as a nested dictionary;
+  in-memory seed, no file I/O. Assessment `01-Cafe-Sales-By-Category`
+  (8 tests, `category` key, three aggregates). Whole-dataset statistics,
+  filtering, cleaning and persistence are out of scope; this is **data**
+  grouping, unrelated to Family 120's UML relationship aggregation
+- [`Family-170-Structured-Text-Parsing/`](../Family-170-Structured-Text-Parsing/README.md)
+  — **Band 3 structured-text-parsing family** (SG 20 §3 adapted; created
+  2026-12-17). Parse raw text in a published format into an ordered collection
+  of typed records, preserving contents and order and applying the required
+  type conversions. **Function-based** (SG 20 contains no classes); in-memory
+  text, no file I/O. Assessment `01-Canteen-Sales-CSV-Parser` (8 tests, CSV with
+  a header row). Summation/averaging is a separate deferred objective; JSON and
+  TXT are future candidates; XML is deferred — no `xml` module in the runtime
+- [`Family-180-UML-Based-Class-Implementation/`](../Family-180-UML-Based-Class-Implementation/README.md)
+  — **Band 2 UML-implementation family** (SG 15 Annex C adapted; created
+  2026-12-18). Read a published Mermaid class diagram as the implementation
+  contract and implement exactly the classes it specifies: structure appears
+  only in the diagram, behavior only in the statement, and the starter carries
+  no skeleton. Assessment `01-Cookie-Order` (8 tests, two related classes, one
+  association; no inheritance, visibility, or multiplicity — SG 15 mentions
+  none). SG 15 Annex C's own diagram-drawing task stays human-reviewed.
 - [`Family-190-OOP-From-Scratch-Bridge/`](../Family-190-OOP-From-Scratch-Bridge/README.md)
   — **OOP From-Scratch Bridge Practices** (created 2026-12-19). Four
   non-isomorphic formative practice problems (Thermostat, Person-Teacher,
@@ -649,7 +690,8 @@ flowchart TD
 |---|---|---|
 | Round 1 — Foundation | SPEC-005 addendum + 2 canonical references (function + OOP); Google docstrings standardized | ✅ Complete (2026-08-02); 26/26 tests pass |
 | Round 2 — OOP families | Scale OOP families in dependency order (SG 3 → 4 → 5 → 8 → 9 → 10 → 11 → 12 → 6 → 7 → 27); ~3-4 isomorphic problems each | ✅ Complete (2026-08-03); 40 problems, 473 tests, all green; see `plans/round-2-oop-families-plan.md` |
-| Round 3 — Data handling | SG 18 (files) → 19 (analysis) → 20 (JSON); needs a file-I/O fixture pattern | ⏳ Not started |
+| Round 3 — Data handling | SG 18 (files) → 19 (analysis) → 20 (JSON); needs a file-I/O fixture pattern | 🟡 Started 2026-12-14 — Family 140 (filtering) + Family 150 (cleaning) + Family 160 (grouping, 2026-12-17) + Family 170 (structured text parsing, function-based, 2026-12-17), all in-memory with no file I/O; file-I/O fixture pattern still needed |
+| Round 4 — Band 2 design-to-code | SG 15 Annex C → implement a supplied UML class diagram as Python | 🟡 Started 2026-12-18 — Family 180 (UML-based class implementation), first assessment `01-Cookie-Order`; SG 15's own diagram-drawing task stays human-reviewed |
 | Round 5 — OOP from-scratch practice | Bridge practices: write the classes from scratch against behavior-only statements (SPEC-005 §2b) | ✅ Complete (2026-12-19) — Family 190 (4 problems, 30 tests: 8/7/8/7); formative practice, not band assessments |
 
 > **Round 2 outcome:** 40 problems (1 function reference + 39 OOP), 240 files, 473 tests — all pass via `python3 -m unittest tests` in every folder. Families were renumbered to match teaching order: Family-020-Intro-OOP now covers SG 3, and the TV Recorder moved to Family-030-Classes-and-Objects. The `tests.py` main guards are commented out for LMS compatibility (verify with `python3 -m unittest tests`).

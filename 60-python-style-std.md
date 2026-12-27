@@ -331,25 +331,103 @@ Objects should have meaningful responsibilities.
 
 ---
 
+# Spiral Learning
+
+The curriculum is spiral: advanced concepts may be introduced when they
+naturally support a lesson, and students are free to explore beyond the
+immediate learning objective.
+
+* Exposure is encouraged; dependence is not.
+* Do not artificially restrict the Python features students may encounter.
+* Do not require advanced knowledge that has not been established as a
+  prerequisite.
+* When a problem hands students a construct they have not met — an ABC scaffold,
+  a dunder method, a comprehension — the statement or the starter must explain
+  it well enough to be used without outside knowledge.
+
+# Attribute Visibility
+
+Follow Python conventions, and publish every visibility decision in the problem
+statement.
+
+| Visibility | Form | Use when |
+|---|---|---|
+| Public | `name` | Unrestricted access is appropriate; this is the default |
+| Protected | `_name` | Subclasses need access to inherited state; the default for subclass-shared state |
+| Private | `__name` | There is a specific reason for name mangling — not the default |
+
+Rules of thumb:
+
+* Prefer a public attribute unless there is a reason not to.
+* Prefer a single underscore over double underscore; name mangling surprises
+  students who later subclass the class.
+* Tests may read a protected attribute only when the statement documents it.
+
+# Properties and Setters
+
+Use `@property` and `@<name>.setter` purposefully, never mechanically.
+
+Appropriate uses:
+
+* validation
+* computed attributes
+* read-only attributes
+* maintaining object invariants
+
+When a property is part of the published spec, the constructor assigns through
+the setter so validation lives in one place, and the statement states the
+validation rule. Do not convert every attribute into a property.
+
+# Abstract Base Classes and @abstractmethod
+
+ABCs are the preferred scaffold when a problem naturally has a shared
+interface: they define the required interface, identify abstract methods, and
+support inheritance and polymorphism.
+
+* Import form: `from abc import ABC, abstractmethod`.
+* Use `ABC` as the base and `@abstractmethod` above each method that subclasses
+  must implement.
+* The abstract class refuses instantiation — that refusal is observable and may
+  be tested when students write the ABC.
+* Do not force an ABC into a problem where it adds artificial complexity. A
+  single concrete class with no siblings needs none.
+
+See SPEC-005 for starter conventions and
+[`OOP_ASSESSMENT_PROGRESSION.md`](OOP_ASSESSMENT_PROGRESSION.md) for when each
+shape is used.
+
+# Dunder Methods
+
+Dunder methods may appear when they naturally support the lesson — for example
+`__str__` for readable output, `__len__` for a collection-holding class,
+`__eq__` for comparing two objects.
+
+* If a dunder method is graded, its behavior is published in the statement.
+* If it is only supplied (a starter-provided `__str__`), say so; students read
+  it rather than write it.
+
 # Advanced Python Features
 
-Avoid introducing advanced features unless they are explicit learning objectives.
+Advanced features may be encountered when they naturally support learning, but
+they must not become hidden prerequisites. A student must be able to complete
+the assessment from the problem statement alone.
 
-Examples include:
+Commonly acceptable in OOP assessments:
 
-* decorators
+* decorators — `@property`, `@<name>.setter`, `@abstractmethod`
+* `super()`
+* list comprehensions
+* dunder methods
+* context managers (for example `with open(...)` in a persistence problem)
+
+Still require an explicit learning objective before they are *required*:
+
 * generators
 * lambda expressions
-* list comprehensions
 * recursion
-* context managers
 * metaclasses
 
 Students should first master fundamental programming concepts.
-
-> **Note:** `@property` and `@<name>.setter` are permitted when encapsulation is
-> the explicit learning objective (SG 8). The Family-055 exam variants use them
-> to expose a protected attribute through a validating setter.
 
 ---
 
@@ -423,6 +501,10 @@ Before publishing, verify:
 * □ Complete docstrings
 * □ Readable loops
 * □ Beginner-friendly conditionals
+* □ Attribute visibility published (public / `_protected` / `__private`)
+* □ Properties used only where the spec states a rule
+* □ ABC used only where the problem naturally has a shared interface
+* □ No feature required that the statement does not explain
 * □ No unnecessary advanced features
 * □ Consistent formatting
 

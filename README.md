@@ -92,11 +92,18 @@ PyPractical/
 ├── Family-080-Abstraction/               (SG 12)
 ├── Family-090-Relationships-Association/ (SG 6)
 ├── Family-100-Relationships-Composition/ (SG 7)
+├── Family-110-Relationships-Dependency/  (SG 7)
+├── Family-120-Relationships-Aggregation/ (SG 7)
 ├── Family-130-SOLID-Single-Responsibility/ (SG 27)
+├── Family-140-Class-Based-Collection-Filtering/ (SG 18 + SG 19 — Band 3)
+├── Family-150-Class-Based-Collection-Cleaning/ (SG 18 — Band 3)
+├── Family-160-Class-Based-Collection-Grouping/ (SG 19 — Band 3)
+├── Family-170-Structured-Text-Parsing/ (SG 20 — Band 3)
+├── Family-180-UML-Based-Class-Implementation/ (SG 15 — Band 2)
 └── Family-190-OOP-From-Scratch-Bridge/ (from-scratch formative practice)
 ```
 
-Each family contains 3-4 equivalent practical assessments (same concept and
+Each family groups equivalent practical assessments (same concept and
 difficulty, different stories) for fairness across class sections. Every problem
 ships six files: `problem.md`, `starter.py`, `solution.py`, `tests.py`,
 `teacher_notes.md`, and `metadata.yml`.
@@ -138,6 +145,44 @@ Run any suite with `python3 -m unittest tests` from inside the problem folder.
 ## Round 3 — Data Handling (planned)
 
 Reading and writing data (SG 18 text files -> 19 analysis -> 20 JSON).
+
+**Started 2026-12-14:** `Family-140-Class-Based-Collection-Filtering` — Band 3,
+class-based collection filtering; assessments `01-Anime-Character-Report`
+(SG 18 Activity 1) and `02-Product-Stock-Filter` (SG 19 Activity 1). Data is
+in-memory (single-file submission), so file/JSON persistence and the remaining
+SG 18–20 activities are still planned.
+
+**Started 2026-12-17:** `Family-150-Class-Based-Collection-Cleaning` — Band 3,
+class-based collection cleaning; assessments `01-Student-Data-Cleaner`
+(SG 18 Activity 2, missing-grade criterion) and `02-Student-Duplicate-Remover`
+(SG 18 Activities 2 and 3, exact-record criterion). Related but not isomorphic:
+same cleaning structure, different removal criteria.
+
+**Started 2026-12-17:** `Family-160-Class-Based-Collection-Grouping` — Band 3,
+class-based collection grouping; assessment `01-Cafe-Sales-By-Category`
+(SG 19 Activity 2, `category` key, three aggregates). SG 19 Activity 1 maps to
+Family 140 Problem 02 (filtering) and Activity 2 to this family — same guide,
+different objectives, not equivalent assessments. Whole-dataset descriptive
+statistics remain excluded.
+
+**Started 2026-12-17:** `Family-170-Structured-Text-Parsing` — Band 3,
+**function-based** structured-text parsing; assessment
+`01-Canteen-Sales-CSV-Parser` (SG 20 §3, CSV). CSV is the first format even
+though the syllabus recommends JSON — a deliberate sequencing decision, not a
+source fact. Summation and averaging are deferred to a separate objective, JSON
+and TXT are possible future Family 170 problems, and XML is deferred because
+the vendored Brython runtime has no `xml` module.
+
+## Round 4 — Band 2: Design to Code (started)
+
+**Started 2026-12-18:** `Family-180-UML-Based-Class-Implementation` — Band 2,
+implementing classes from a **published UML class diagram**; assessment
+`01-Cookie-Order` (SG 15 Annex C adapted): two related classes, one
+association, structure stated only in the diagram, behavior only in the
+statement, and no class skeleton in the starter. SG 15 Annex C's own
+diagram-drawing task stays a human-reviewed design activity — this family
+grades the code instead. No inheritance, visibility, or multiplicity: the
+guide mentions none of them.
 
 ## Round 5 — OOP From-Scratch Bridge Practices (started)
 

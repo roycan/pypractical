@@ -33,9 +33,12 @@ the previous family
 | 02 | 02-Meeting-Room-Scheduler | Meetings and rooms |
 | 03 | 03-Interview-Scheduler | Interviews and interviewers |
 | 04 | 04-Studio-Booking | Sessions and studios |
+| 05 | 05-Anime-Character-Report | Anime character roster |
 
-All variants are isomorphic: same concept and difficulty, different stories, for
-fairness across class sections.
+Variants 01–04 are isomorphic: same concept and difficulty, different stories,
+for fairness across class sections. Variant 05 is a Band 1 fill-in variant: the
+class is supplied and students write one method (`show_characters`); see its
+teacher notes.
 
 ## Learning Progression
 
@@ -59,4 +62,5 @@ the percentage of passing tests.
 
 ## Revision History
 
+- v1.1 — Added 05-Anime-Character-Report (Band 1 fill-in variant).
 - v1.0 — Round 2 (2026-08).

@@ -14,6 +14,17 @@ Every gate exits 0 only when all checks pass. The broken-solution matrix copies 
 problem folder under temp/verify-work/ (git-ignored) and never touches the real
 files; the copy is deleted afterwards.
 
+Gate P also runs two targeted OOP checks (SPEC-004 / SPEC-005), neither of which
+is a blanket rule:
+
+  * unsafe ``assertRaises(..., msg=...)`` in the call form -- that form forwards
+    ``msg`` to the callable, so the assertion passes against wrong solutions;
+  * declared-ABC consistency -- a problem that declares an ABC (metadata concept
+    token, an ``abc`` import, or an ``__abstractmethods__`` assertion) must
+    actually import the ``abc`` module.
+
+Procedural assessments are untouched, and no problem is required to use ABCs.
+
 Family numbering convention checked by Gate R:
     folder style   Family-050-Inheritance        (3 digits, zero padded)
     prose style    Family 050                    (3 digits, zero padded)
@@ -22,11 +33,13 @@ reported as a stale or unpadded reference.
 """
 
 import glob
+import io
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tokenize
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_examples import extract_example_section, extract_expected, normalize
@@ -34,7 +47,7 @@ from check_examples import extract_example_section, extract_expected, normalize
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMP_WORK = os.path.join(REPO_ROOT, "temp", "verify-work")
 
-VALID_FAMILY_NUMBERS = {10, 20, 30, 40, 50, 55, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 180, 190}
+VALID_FAMILY_NUMBERS = {10, 20, 30, 40, 50, 55, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190}
 
 EXPECTED_FOLDERS = [
     "Family-010-Minimum-Cost",
@@ -50,6 +63,11 @@ EXPECTED_FOLDERS = [
     "Family-110-Relationships-Dependency",
     "Family-120-Relationships-Aggregation",
     "Family-130-SOLID-Single-Responsibility",
+    "Family-140-Class-Based-Collection-Filtering",
+    "Family-150-Class-Based-Collection-Cleaning",
+    "Family-160-Class-Based-Collection-Grouping",
+    "Family-170-Structured-Text-Parsing",
+    "Family-180-UML-Based-Class-Implementation",
     "Family-190-OOP-From-Scratch-Bridge",
 ]
 
@@ -268,6 +286,170 @@ def _unittest_summary(result):
     return ran, passed, failed_names
 
 
+# --- Targeted OOP checks (SPEC-004 / SPEC-005) -------------------------------
+# Neither check is a blanket rule. Procedural assessments are unaffected, and no
+# problem is required to use ABCs: only problems that DECLARE an ABC are held to
+# the abc-module rule.
+
+# Metadata concept tokens that declare an ABC assessment. Deliberately narrow:
+# Family-080 declares "abstraction" / "abstract methods" while still using
+# NotImplementedError, and must not be swept into the ABC rule.
+ABC_DECLARATION_RE = re.compile(
+    r"^[ \t]*-[ \t]*\"?(ABC|abc module|abstract base class|@abstractmethod)"
+    r"\"?[ \t]*$",
+    re.IGNORECASE | re.MULTILINE)
+
+ABC_IMPORT_RE = re.compile(
+    r"^[ \t]*(?:from[ \t]+abc[ \t]+import|import[ \t]+abc\b)", re.MULTILINE)
+
+
+def _code_only(source):
+    """Return `source` with comments and string literals blanked out.
+
+    Prose must not satisfy a code rule: an indented ``from abc import ABC``
+    example quoted inside a starter docstring is not an import, and an
+    ``assertRaises(..., msg=...)`` example quoted in a tests.py docstring is not
+    a test. Line structure is preserved, so reported line numbers stay correct.
+    Falls back to the raw source when the file cannot be tokenized (a broken
+    file already fails the other gates).
+    """
+    lines = source.split("\n")
+    try:
+        spans = [(tok.start, tok.end) for tok in
+                 tokenize.generate_tokens(io.StringIO(source).readline)
+                 if tok.type in (tokenize.STRING, tokenize.COMMENT)]
+    except Exception:
+        return source
+    for (start, end) in spans:
+        first, last = start[0] - 1, end[0] - 1
+        for row in range(first, min(last, len(lines) - 1) + 1):
+            lo = start[1] if row == first else 0
+            hi = end[1] if row == last else len(lines[row])
+            if hi > lo:
+                lines[row] = lines[row][:lo] + " " * (hi - lo) + lines[row][hi:]
+    return "\n".join(lines)
+
+
+def _bracket_state(text):
+    """Return (bracket_depth, colon_at_depth_zero), ignoring string literals.
+
+    A depth-0 colon outside a string ends a compound-statement header, which is
+    how ``with open("f") as fh: self.assertRaises(...)`` (a plain call in a
+    body) is told apart from ``with self.assertRaises(...)`` (a
+    context-manager item).
+    """
+    depth, colon, quote, escaped = 0, False, None, False
+    for ch in text:
+        if quote:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == quote:
+                quote = None
+            continue
+        if ch in "\"'":
+            quote = ch
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif ch == ":" and depth == 0:
+            colon = True
+    return depth, colon
+
+
+def _logical_statement_prefix(text, pos):
+    """Source of the logical statement containing `pos`, back to its first line.
+
+    A ``with`` header wrapped over several lines must still read as a
+    context-manager form, so continuation lines (open brackets) are walked
+    backwards rather than looking only at the line the call starts on.
+    """
+    parts = text[:pos].split("\n")
+    acc = parts[-1]
+    i = len(parts) - 2
+    while i >= 0 and _bracket_state(acc)[0] != 0:
+        acc = parts[i] + "\n" + acc
+        i -= 1
+    return acc
+
+
+def _unsafe_assertraises(tests_path):
+    """Return [(lineno, reason)] for unsafe assertRaises call forms.
+
+    The call form ``assertRaises(Exc, Cls, msg=...)`` forwards ``msg`` to the
+    callable, so ``Cls(msg=...)`` raises TypeError for any class that takes no
+    arguments and the assertion passes against wrong solutions. The
+    context-manager form (``with self.assertRaises(...)``) accepts ``msg`` as an
+    assertion message and is safe.
+    """
+    text = _read_text(tests_path)
+    if text is None:
+        return []
+    text = _code_only(text)  # docstring/comment examples are not tests
+    issues = []
+    for match in re.finditer(r"\bassertRaises\s*\(", text):
+        prefix = _logical_statement_prefix(text, match.start())
+        if re.match(r"\s*with\s", prefix) and not _bracket_state(prefix)[1]:
+            continue  # context-manager form: msg= is an assertion message
+        depth = 0
+        index = match.end() - 1
+        while index < len(text):
+            if text[index] == "(":
+                depth += 1
+            elif text[index] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            index += 1
+        call = text[match.end() - 1:index + 1]
+        if re.search(r"\bmsg\s*=", call):
+            lineno = text.count("\n", 0, match.start()) + 1
+            issues.append((lineno,
+                           "assertRaises call form passes msg= to the callable; "
+                           "use assertRaises(Exc, Cls) or the context-manager "
+                           "form (SPEC-004)"))
+    return issues
+
+
+def _check_abc_consistency(problem_dir):
+    """Return (failures, notes) for declared-ABC consistency.
+
+    A problem that declares an ABC must import the ``abc`` module. A supplied
+    ABC scaffold with no abstract-behavior assertion produces a non-fatal note:
+    scaffold validation is an assessment-review step, and abstract-instantiation
+    is not student-scored when students do not write the ABC.
+    """
+    metadata = _read_text(os.path.join(problem_dir, "metadata.yml")) or ""
+    starter = _read_text(os.path.join(problem_dir, "starter.py")) or ""
+    solution = _read_text(os.path.join(problem_dir, "solution.py")) or ""
+    tests = _read_text(os.path.join(problem_dir, "tests.py")) or ""
+    # Prose does not count: a docstring example of an abc import, or of an
+    # abstract-behavior assertion, must not satisfy these rules.
+    code = _code_only(starter + "\n" + solution)
+    starter_code = _code_only(starter)
+    tests_code = _code_only(tests)
+
+    failures = []
+    notes = []
+
+    if ABC_DECLARATION_RE.search(metadata) and not ABC_IMPORT_RE.search(code):
+        failures.append("declares an ABC in metadata but neither starter.py nor "
+                        "solution.py imports the abc module")
+    if "__abstractmethods__" in tests_code and not ABC_IMPORT_RE.search(code):
+        failures.append("tests.py reads __abstractmethods__ but neither "
+                        "starter.py nor solution.py imports the abc module")
+    if ABC_IMPORT_RE.search(starter_code) and \
+            "__abstractmethods__" not in tests_code \
+            and "assertRaises" not in tests_code:
+        notes.append("supplied ABC scaffold with no abstract-behavior assertion "
+                     "in tests.py -- confirm scaffold validation during "
+                     "assessment review (SPEC-005 §4)")
+
+    return failures, notes
+
+
 # --- Gate R: renumber --------------------------------------------------------
 
 def gate_renumber():
@@ -405,6 +587,17 @@ def gate_problem(problem_dir, label):
     else:
         ok = False
         print("  FAIL  worked example: %s" % example_msg)
+
+    abc_failures, abc_notes = _check_abc_consistency(problem_dir)
+    for item in abc_failures:
+        ok = False
+        print("  FAIL  abc: %s" % item)
+    for item in abc_notes:
+        print("  --    abc: %s" % item)
+
+    for lineno, reason in _unsafe_assertraises(os.path.join(problem_dir, "tests.py")):
+        ok = False
+        print("  FAIL  tests.py:%d %s" % (lineno, reason))
 
     spec = MATRIX_SPECS.get(os.path.basename(problem_dir))
     is_family_055 = "Family-055" in problem_dir

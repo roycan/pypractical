@@ -1,0 +1,25 @@
+title: Cookie Order
+
+family: UML-Based Class Implementation
+
+difficulty: 3/5
+
+estimated_time: 25 minutes
+
+language: Python
+
+concepts:
+  - classes
+  - objects
+  - constructors
+  - instance variables
+  - methods
+  - lists
+  - object references
+  - UML class diagram
+
+grading: automatic unittest
+
+classroom_tested: false
+
+version: 1.0
