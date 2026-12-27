@@ -73,7 +73,7 @@ an empty collection returns `{}`.
 
 ## Provenance (SG 19 Activity 2)
 
-Source: `references/SG 19 Basic Data Analysis - Version 2.md`. Activity 2
+Source: SG 19, *Basic Data Analysis - Version 2*. Activity 2
 begins at **line 202**; supporting lines: dataset **line 219**; grouping task
 **lines 233-236**; driver with the three calculations **line 241**; grouping
 algorithm **lines 178-185** (and its Learning Resource 2 definition at lines

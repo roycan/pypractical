@@ -48,8 +48,8 @@ threshold falling between two roster values.
 
 ## Provenance and Adaptations (SG 18 Activity 1)
 
-Source: `references/SG 18 - Introduction to Data Handling (reading and writing
-data from a text file) Version1.md`, line 115 — Activity 1, *Creating a Anime
+Source: SG 18, *Introduction to Data Handling (reading and writing
+data from a text file) Version1*, line 115 — Activity 1, *Creating a Anime
 JSON File*.
 
 **Retained from SG 18:**

@@ -1,7 +1,7 @@
 # Teacher Notes — Canteen Sales CSV Parser
 
 Family 170, Problem 01 · SG 20 §3 "Read a CSV file"
-(`references/SG 20 Handling Data Sources v2.md`, line 317)
+(SG 20, *Handling Data Sources v2*, line 317)
 
 ---
 
@@ -35,7 +35,7 @@ convention, order preservation.
 
 ## Provenance
 
-Guide: `references/SG 20 Handling Data Sources v2.md` (read in full this
+Guide: SG 20, *Handling Data Sources v2* (read in full this
 session; the export repeats its whole body at lines 465–904).
 
 | Retained from SG 20 | Source |

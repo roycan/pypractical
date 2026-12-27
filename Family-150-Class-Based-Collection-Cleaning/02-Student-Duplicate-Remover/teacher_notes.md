@@ -70,8 +70,8 @@ sharing an `id` but differing in another field all survive.
 
 ## Provenance (SG 18 Activities 2 and 3)
 
-Source: `references/SG 18 - Introduction to Data Handling (reading and writing
-data from a text file) Version1.md`. Supporting lines: Activity 2 **line 157**
+Source: SG 18, *Introduction to Data Handling (reading and writing
+data from a text file) Version1*. Supporting lines: Activity 2 **line 157**
 (its instruction: "remove duplicate student information" and "display/print
 the records that were removed either due to duplicate record or incomplete
 student information"); Activity 3 **line 162** (`remove_duplicate()` as a

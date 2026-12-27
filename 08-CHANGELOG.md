@@ -235,7 +235,7 @@ Release Date:
   verification has been performed** — the owner verifies each activity by
   hand in the actual LMS as it is entered. Difficulty 3/5 is provisional.
 * Outstanding owner-side correction (k-upp_lms repo, out of scope here):
-  `plans/sensor-abc-activity.md` line 493 ships the vacuous
+  `k-upp_lms/plans/sensor-abc-activity.md` line 493 ships the vacuous
   `assertRaises(TypeError, Sensor, msg=…)` form; fix before that
   scaffolded activity is used.
 * Staging note: `43-oop-class-spec.md` (§2b) is **not** part of the
@@ -259,7 +259,7 @@ Release Date:
   statement publishes behavior only, and the starter carries no skeleton.
 * `Family-180-UML-Based-Class-Implementation/01-Cookie-Order/` — first
   assessment, adapted from SG 15 Annex C
-  (`references/SG 15 - Fundamentals of Software Development Life Cycle (SDLC).md`,
+  (SG 15, *Fundamentals of Software Development Life Cycle (SDLC)*,
   line 401). Two related classes (`Cookie`, `Order`) from one Mermaid
   `classDiagram`, one association, 8 equal-weight tests. No inheritance,
   visibility, or multiplicity — SG 15 mentions none of them.
@@ -329,7 +329,7 @@ Release Date:
   vendored Brython runtime has no `xml` module.
 * `Family-170-Structured-Text-Parsing/01-Canteen-Sales-CSV-Parser/` — first
   assessment, adapted from SG 20 §3 "Read a CSV file"
-  (`references/SG 20 Handling Data Sources v2.md`, line 317). Students write
+  (SG 20, *Handling Data Sources v2*, line 317). Students write
   `parse_sales(csv_text)` from a published textual contract; the starter
   supplies `DEFAULT_CSV_TEXT` (all 20 original records, original order, byte-
   identical to guide lines 54–74) plus the function signature and a placeholder
@@ -425,7 +425,7 @@ Release Date:
   relationship aggregation.
 * `Family-160-Class-Based-Collection-Grouping/01-Cafe-Sales-By-Category/` —
   first assessment, adapted from SG 19 Activity 2
-  (`references/SG 19 Basic Data Analysis - Version 2.md`, line 202). Students
+  (SG 19, *Basic Data Analysis - Version 2*, line 202). Students
   write `Cafe`, `__init__(self)`, and `aggregate_sales(self)` from a textual
   class contract; the starter supplies only `DEFAULT_SALES` (all 20 original
   records, original order, six fields) and the schema. 8 equal-weight tests.
@@ -574,8 +574,8 @@ Release Date:
   different cleaning criteria are different objectives.
 * `Family-150-Class-Based-Collection-Cleaning/01-Student-Data-Cleaner/` —
   first assessment, adapted from SG 18 Activity 2
-  (`references/SG 18 - Introduction to Data Handling (reading and writing data
-  from a text file) Version1.md`, line 157). Students write `Students`,
+  (SG 18, *Introduction to Data Handling (reading and writing data
+  from a text file) Version1*, line 157). Students write `Students`,
   `__init__(self)`, and `clean_data(self)` from a textual class contract; the
   starter supplies only `DEFAULT_STUDENTS` (the four original SG 18 records in
   order, plus three disclosed synthetic records for boundary coverage). 8
@@ -634,7 +634,7 @@ Release Date:
 * `Family-140-Class-Based-Collection-Filtering/02-Product-Stock-Filter/` —
   second assessment of the family, adapted from SG 19 Activity 1
   (*Data Filtering and Statistical Computation*,
-  `references/SG 19 Basic Data Analysis - Version 2.md`, line 100). Students
+  SG 19, *Basic Data Analysis - Version 2*, line 100). Students
   write `Product`, `__init__`, and `filter_by_stock(stock)` from a textual
   class contract; the starter supplies only `DEFAULT_PRODUCTS` (the five
   original records, four-field schema `inum`/`name`/`price`/`stock`). Inclusive
@@ -690,8 +690,8 @@ Release Date:
   and persistence are explicitly outside the family's claim.
 * `Family-140-Class-Based-Collection-Filtering/01-Anime-Character-Report/` —
   first assessment, adapted from SG 18 Activity 1
-  (`references/SG 18 - Introduction to Data Handling (reading and writing data
-  from a text file) Version1.md`, line 115). Students write `Anime`,
+  (SG 18, *Introduction to Data Handling (reading and writing data
+  from a text file) Version1*, line 115). Students write `Anime`,
   `__init__`, and `show_characters(powerLevel)` from a textual class contract;
   the starter supplies only `DEFAULT_CHARACTERS` (three original records,
   four-field schema). 8 equal-weight tests. No file I/O, no JSON, no

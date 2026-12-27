@@ -61,8 +61,8 @@ hidden test that zero grades are kept.
 
 ## Provenance (SG 18 Activity 2)
 
-Source: `references/SG 18 - Introduction to Data Handling (reading and writing
-data from a text file) Version1.md`, **line 157** — Activity 2, *Data Cleaning
+Source: SG 18, *Introduction to Data Handling (reading and writing
+data from a text file) Version1*, **line 157** — Activity 2, *Data Cleaning
 Transformation Coding*. Supporting lines: outline line 23, study schedule line
 54, Learning Resource 2 lines 120-155 (cleaning definition lines 126-131),
 Annex A rubric lines 197-234.

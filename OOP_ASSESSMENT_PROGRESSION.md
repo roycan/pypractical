@@ -82,7 +82,7 @@ one-primary-learning-objective rule in [`03-DESIGN_PRINCIPLES.md`](03-DESIGN_PRI
 - **Assessment type:** Fill-in Practical.
 - **Study guide sources:**
   - SG 18 Activity 1, "Creating a Anime JSON File"
-    (`references/SG 18 - Introduction to Data Handling (reading and writing data from a text file) Version1.md`, line 115)
+    (SG 18, *Introduction to Data Handling (reading and writing data from a text file) Version1*, line 115)
 - **Existing analogue:** `Family-030-Classes-and-Objects/01-TV-Recorder/`.
 
 ### Band 2 — Create concrete classes from UML specifications
@@ -94,7 +94,7 @@ one-primary-learning-objective rule in [`03-DESIGN_PRINCIPLES.md`](03-DESIGN_PRI
 - **Assessment type:** Guided Practical, then Independent Practical.
 - **Study guide source:** SG 15 Annex C, "Create the class diagram for the
   requirements of the app"
-  (`references/SG 15 - Fundamentals of Software Development Life Cycle (SDLC).md`, line 401), with the guide's own
+  (SG 15, *Fundamentals of Software Development Life Cycle (SDLC)*, line 401), with the guide's own
   rules at line 403 ("Check relationships between classes. Avoid duplication, if
   two classes have the same attributes, it could be a parent class. Do not
   forget to include the data types of the attributes.") and the rubric row at
@@ -150,7 +150,7 @@ one-primary-learning-objective rule in [`03-DESIGN_PRINCIPLES.md`](03-DESIGN_PRI
   - SG 18 Activity 2, "Data Cleaning Transformation Coding" (line 157) —
     extend a given `Students` class to remove duplicates and report removals
   - SG 19 Activity 1, "Data Filtering and Statistical Computation"
-    (`references/SG 19 Basic Data Analysis - Version 2.md`, line 100; 20 points;
+    (SG 19, *Basic Data Analysis - Version 2*, line 100; 20 points;
     rubric lines 151–159) — write `filter_by_stock(self, stock)` and
     `compute_summary_stats(self)`
   - SG 19 Activity 2, "Grouping and Aggregating Cafe Sales" (line 202;
@@ -239,7 +239,7 @@ one-primary-learning-objective rule in [`03-DESIGN_PRINCIPLES.md`](03-DESIGN_PRI
 - **Assessment type:** Independent Practical.
 - **Study guide sources:**
   - The ABC guide itself is SG 12
-    (`references/SG 12-roycan_ Abstraction (The _Need-to-Know_ Principle).md`,
+    (SG 12, *Abstraction (The Need-to-Know Principle)*,
     lines 66, 124, 167, 240) — `from abc import ABC, abstractmethod`,
     "strictly prohibits Instantiation", and a "Spot the Error" TypeError
     activity.
@@ -272,7 +272,7 @@ one-primary-learning-objective rule in [`03-DESIGN_PRINCIPLES.md`](03-DESIGN_PRI
   - SG 16 Annex B, line 158: a proposal must "Clearly described the
     elements(classes), their attributes and methods and they will interact with
     each other"
-    (`references/SG 16 - Project Management _ Project Proposal - Final Copy.md`)
+    (SG 16, *Project Management _ Project Proposal - Final Copy*)
 - **Status:** the design-to-code step is a proposed PyPractical extension.
 
 ---
@@ -559,7 +559,7 @@ Notes on the order:
   SG 23) and places design (SG 15) after students have built classes worth
   designing.
 - SG 17 Activity 1 (Typing Face-off,
-  `references/SG 17 - roycan_ Frameworks and Libraries Integration.md`, line 75)
+  SG 17, *Frameworks and Libraries Integration*, line 75)
   is usable as a non-OOP warm-up; SG 17 Activity 2 (line 80) is possible but its
   timing numbers will not match in-browser Brython.
 

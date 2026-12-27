@@ -45,8 +45,8 @@ and a threshold that falls between two roster values.
 ## Provenance and Adaptations (SG 18 Activity 1)
 
 Adapted from SG 18, "Introduction to Data Handling", Activity 1 — *Creating a
-Anime JSON File* (`references/SG 18 - Introduction to Data Handling (reading
-and writing data from a text file) Version1.md`, line 115).
+Anime JSON File* (SG 18, *Introduction to Data Handling (reading
+and writing data from a text file) Version1*, line 115).
 
 Retained from the source:
 

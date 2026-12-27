@@ -59,7 +59,7 @@ meet ABCs with support and then write one independently.
 
 ## Provenance (SG 12)
 
-Source: `references/SG 12-roycan_ Abstraction (The _Need-to-Know_ Principle).md`
+Source: SG 12, *Abstraction (The Need-to-Know Principle)*
 — module objectives lines 66–67 ("Use the abc module in Python to create
 Abstract Base Classes"; "Implement Abstract Methods to create a standard
 'contract' for child classes"), the ABC section (lines 116–124, instantiation

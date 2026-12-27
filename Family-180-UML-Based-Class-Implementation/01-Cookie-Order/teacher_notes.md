@@ -106,8 +106,8 @@ one-line pointer comment, verified by inspection.
 
 ## Provenance (SG 15 Annex C)
 
-Source: `references/SG 15 - Fundamentals of Software Development Life Cycle
-(SDLC).md`. Read in full during this authoring pass. Key lines:
+Source: SG 15, *Fundamentals of Software Development Life Cycle
+(SDLC)*. Read in full during this authoring pass. Key lines:
 
 | Source content | Line(s) |
 |---|---|

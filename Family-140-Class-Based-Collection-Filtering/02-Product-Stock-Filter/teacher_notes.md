@@ -49,7 +49,7 @@ and a threshold falling between two stock values.
 
 ## Provenance and Adaptations (SG 19 Activity 1)
 
-Source: `references/SG 19 Basic Data Analysis - Version 2.md` — Activity 1,
+Source: SG 19, *Basic Data Analysis - Version 2* — Activity 1,
 *Data Filtering and Statistical Computation* (line 100; 20 minutes, 20 points).
 Key lines: dataset line 109, `Product` class line 114, `filter_by_stock` task
 line 119, statistics task line 124, driver lines 133 and 138, rubric lines

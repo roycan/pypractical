@@ -176,8 +176,8 @@ claim:
 
 ## Provenance (SG 15 Annex C)
 
-Source: `references/SG 15 - Fundamentals of Software Development Life Cycle
-(SDLC).md`, read in full during this authoring pass.
+Source: SG 15, *Fundamentals of Software Development Life Cycle
+(SDLC)*, read in full during this authoring pass.
 
 | Assessment element | Source | Status |
 |---|---|---|
