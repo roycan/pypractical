@@ -91,6 +91,13 @@ Students should know:
 * any constraints
 * how success will be measured
 
+For a class-based problem (SPEC-005), the statement also carries the class
+specification, the required methods, and — when the assessment specifies design
+— the UML class diagram, or, when a diagram would add no structural
+information, a precise textual class contract (SPEC-005 §2a). The design
+contract — diagram or text — is binding: write it before the starter code,
+not after.
+
 Good instructions remove uncertainty without removing challenge.
 
 ---
@@ -106,6 +113,15 @@ It should provide:
 * TODO comments
 * parameter descriptions
 * return description
+
+For a class-based problem: class and method signatures with docstrings, TODO
+comments at each body the student writes, any supplied ABC or helper marked
+`DO NOT MODIFY`, and nothing that contradicts the published design contract.
+
+**Design-contract-to-Python consistency:** the starter must implement the
+published diagram or textual contract exactly — same classes, same attribute
+visibility, same constructor parameter order, same method signatures. The full
+contract is not duplicated in the starter; at most a one-line pointer comment.
 
 Starter code should encourage students to think rather than simply fill in blanks.
 
@@ -139,6 +155,22 @@ Whenever practical, include:
 
 Unit tests should evaluate the published specification and nothing more.
 
+For a class-based problem, add the OOP categories the objective needs
+(SPEC-004): construction, attributes, inheritance, abstract class behavior,
+method behavior, property validation, state changes, object relationships,
+object collaboration, integration. Three constraints:
+
+* assert structure (`issubclass`, `hasattr`, `__abstractmethods__`) only where
+  the statement (including its textual class contract), the UML, or the starter
+  publishes that structure,
+* score abstract-instantiation behavior only when students write the ABC — a
+  supplied ABC scaffold is validated during review instead,
+* a persistence test prepares its own fixture and is isolated from every other
+  test.
+
+Never write `assertRaises(..., msg=...)` in the call form; it grades nothing
+(SPEC-004).
+
 ---
 
 # Step 7 — Verify Every Expected Value
@@ -146,6 +178,13 @@ Unit tests should evaluate the published specification and nothing more.
 This step is mandatory.
 
 Every expected value must be independently verified.
+
+For a class-based problem this includes the design: confirm that the design
+contract (UML or textual class contract), the problem statement, the starter
+code, the teacher solution, and the unit tests describe the same classes, the
+same attribute visibility, the same constructor parameter order, and the same
+method signatures. A mismatch here is a defect in the assessment, not in the
+student's solution.
 
 Do not rely solely on AI-generated arithmetic.
 
@@ -242,6 +281,7 @@ Before publishing, confirm that:
 * □ Every expected value has been verified.
 * □ The assessment has been reviewed.
 * □ Teacher resources are complete.
+* □ (class-based) The design contract (UML or textual class contract), statement, starter, solution, and tests agree.
 
 If any item is incomplete, continue refining the assessment.
 

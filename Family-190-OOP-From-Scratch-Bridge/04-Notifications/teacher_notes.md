@@ -59,7 +59,7 @@ meet ABCs with support and then write one independently.
 
 ## Provenance (SG 12)
 
-Source: `references/SG 12-roycan_ Abstraction (The _Need-to-Know_ Principle).md`
+Source: SG 12, *Abstraction*
 — module objectives lines 66–67 ("Use the abc module in Python to create
 Abstract Base Classes"; "Implement Abstract Methods to create a standard
 'contract' for child classes"), the ABC section (lines 116–124, instantiation
@@ -74,7 +74,7 @@ rule (the guide asks for a screenshot; here it is a test).
 
 **Owner-side note (out of scope here):** the LMS sensor-abc plan ships a
 vacuous `assertRaises(TypeError, Sensor, msg=...)` (k-upp_lms
-`plans/sensor-abc-activity.md` line 493); that defect is an owner-side
+`k-upp_lms/plans/sensor-abc-activity.md` line 493); that defect is an owner-side
 correction in the k-upp_lms repository before that scaffolded activity is
 used. This problem's suite never uses the `msg=` call form.
 

@@ -42,4 +42,4 @@ coverage.xml
 Thumbs.db
 
 # Windows Zone.Identifier alternate data streams
-*:Zone.Identifier
+*:Zone*

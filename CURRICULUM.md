@@ -62,6 +62,7 @@ Students discover that software can be organized around the things it represents
 * Objects
 * Attributes
 * Methods
+* UML class diagrams
 
 ### Assessment Families
 
@@ -115,6 +116,7 @@ Programming becomes less about writing code and more about designing systems.
 * Polymorphism
 * Composition
 * Code Reuse
+* Abstract Base Classes and abstract methods
 
 Assessment families focus on software organization rather than larger algorithms.
 

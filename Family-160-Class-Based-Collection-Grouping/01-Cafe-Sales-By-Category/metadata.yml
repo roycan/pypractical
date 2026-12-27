@@ -1,0 +1,26 @@
+title: Cafe Sales by Category
+
+family: Class-Based Collection Grouping
+
+difficulty: 3/5
+
+estimated_time: 25 minutes
+
+language: Python
+
+concepts:
+  - classes
+  - objects
+  - instance variables
+  - methods
+  - lists
+  - dictionaries
+  - grouping by key
+  - aggregation
+  - rounding
+
+grading: automatic unittest
+
+classroom_tested: false
+
+version: 1.0

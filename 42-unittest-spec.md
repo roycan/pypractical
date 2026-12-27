@@ -237,6 +237,170 @@ If a hidden test depends on undocumented behavior, the assessment should be corr
 
 ---
 
+# OOP Test Categories
+
+Class-based assessments (SPEC-005) add categories on top of the basic,
+boundary, typical, mixed, and hidden tests above. Include only the categories
+the assessment's learning objective actually needs — a fill-in class problem
+does not need every row.
+
+## Construction
+
+```python
+recorder = Recorder()
+self.assertEqual(recorder.available_at, 0)
+```
+
+Verifies that objects can be created and that the constructor establishes the
+published initial state.
+
+## Attributes
+
+```python
+program = Program(1, 4, 2)
+self.assertEqual(program.channel, 2)
+```
+
+Assert public attributes directly. Assert a protected attribute only when the
+statement documents it.
+
+## Inheritance
+
+```python
+self.assertTrue(issubclass(Book, Publication))
+self.assertIsInstance(book, Publication)
+```
+
+Fair only when inheritance is published in the statement, the UML, or the
+starter.
+
+## Abstract class behavior
+
+Scoring rule: an abstract-instantiation test belongs to the student score **only
+when students are responsible for implementing the ABC**. For a supplied ABC
+scaffold, this behavior belongs to assessment validation and is never scored
+against students.
+
+```python
+# only when students wrote the ABC themselves
+self.assertIn("area", Shape.__abstractmethods__)
+self.assertRaises(TypeError, Shape)
+```
+
+See the `assertRaises` caveat below before writing either form.
+
+## Method behavior
+
+Return values, filtered lists, computed dictionaries — the method's observable
+effect, whatever the internal algorithm.
+
+## Property validation, when specified
+
+```python
+book = Book("Empty", "J. Doe", 0)          # construction-time rule
+self.assertEqual(book.number_of_pages, 0)
+book.number_of_pages = -5                   # post-construction rule
+self.assertEqual(book.number_of_pages, 0)
+```
+
+Only for properties the statement publishes, including the validation rule
+itself. When the published behavior is a warning string, capture stdout (below)
+rather than asserting on internal state.
+
+## State changes
+
+```python
+recorder.record(program)
+self.assertEqual(recorder.available_at, 8)
+```
+
+Assert the observable difference an action makes, before and after.
+
+## Object relationships
+
+```python
+self.assertEqual(len(library.books), 2)
+self.assertIs(library.books[0], book)
+```
+
+Collections of objects, identity, and published multiplicities. A multiplicity
+may be asserted only after the statement publishes it — in the UML or in the
+textual class contract (SPEC-005 §2a).
+
+## Object collaboration
+
+```python
+library.add_book(book)
+self.assertTrue(book.available)   # one object's call changes another's state
+```
+
+The effect one object's method has on another object.
+
+## Integration
+
+A provided helper function returning the correct result while using the
+student's classes. Still published behavior only; it introduces no new
+requirements.
+
+# stdout Capture
+
+When — and only when — the published specification says the program prints,
+capture stdout instead of parsing the console:
+
+```python
+import contextlib
+import io
+
+buffer = io.StringIO()
+with contextlib.redirect_stdout(buffer):
+    recorder.record(program)
+self.assertIn("8", buffer.getvalue())
+```
+
+Follow the published behavioral specification. Prefer return values for new
+methods when printing is not part of the learning objective. Existing practice:
+`Family-055-Encapsulation-Inheritance/01-Library-Book/tests.py`.
+
+# The `assertRaises` Caveat (Brython runtime)
+
+Never write the call form with `msg=`:
+
+```python
+self.assertRaises(TypeError, Cls, msg="...")   # WRONG — do not publish
+```
+
+In the call form, `msg` is forwarded to the **callable**, so Python evaluates
+`Cls(msg="...")`. Any class that takes no arguments raises `TypeError` for that
+call, and the assertion passes against a wrong solution — it grades nothing.
+
+Use one of these instead:
+
+```python
+self.assertRaises(TypeError, Cls)                    # call form, no msg
+with self.assertRaises(TypeError):                   # context-manager form
+    Cls()
+```
+
+The context-manager form accepts `msg=` as an assertion message and is safe.
+
+Runtime note (verified against the LMS's vendored Brython): the abstract-class
+message reads "Can't instantiate abstract class interface with abstract method
+…" — the class name is not included. Do not publish expected error wording that
+names the class, and do not assert on that message text.
+
+# Test Isolation (Persistence)
+
+A test that reads or writes data must prepare its own fixture and leave no
+state behind:
+
+* use its own file name (or its own in-memory seed), never one another test
+  created,
+* never depend on a file left by another test or by a manual run,
+* write, read, and (where the spec requires it) clean up within the same test.
+
+The browser runtime has a virtual filesystem only — no uploaded or on-disk data
+files — so the fixture is created by the test or supplied as a constant.
+
 # Equal Weight Philosophy
 
 Every test contributes equally whenever practical.
@@ -386,6 +550,11 @@ Before publishing, verify
 * □ Hidden tests documented
 * □ No random behavior
 * □ Tests pass using the teacher solution
+* □ (class-based) Only published structure is asserted
+* □ (class-based) Abstract-instantiation tests scored only when students write the ABC
+* □ (class-based) No `assertRaises(..., msg=...)` call form
+* □ (class-based) Printed behavior captured with `redirect_stdout` only where published
+* □ (class-based) Persistence tests prepare their own fixtures and are isolated
 
 ---
 

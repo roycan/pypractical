@@ -1,0 +1,26 @@
+title: Canteen Sales CSV Parser
+
+family: Structured Text Parsing
+
+difficulty: 3/5
+
+estimated_time: 25 minutes
+
+language: Python
+
+concepts:
+  - functions
+  - strings
+  - lists
+  - dictionaries
+  - CSV format
+  - header row
+  - quoted fields
+  - type conversion
+  - preserving input order
+
+grading: automatic unittest
+
+classroom_tested: false
+
+version: 1.0
