@@ -239,7 +239,7 @@ one-primary-learning-objective rule in [`03-DESIGN_PRINCIPLES.md`](03-DESIGN_PRI
 - **Assessment type:** Independent Practical.
 - **Study guide sources:**
   - The ABC guide itself is SG 12
-    (SG 12, *Abstraction (The Need-to-Know Principle)*,
+    (SG 12, *Abstraction*,
     lines 66, 124, 167, 240) — `from abc import ABC, abstractmethod`,
     "strictly prohibits Instantiation", and a "Spot the Error" TypeError
     activity.

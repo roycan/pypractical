@@ -137,7 +137,7 @@ score is the percentage of passing tests. Family total: 30 tests
 | Encapsulation: private state, refuse-and-warn validation, `@property` read side, `set_` write side | SG 8, `references/SG 8 Encapsulation_V3 (Final).md`, lines 41, 167, 175 | Study-guide content |
 | Inheritance: parent + child creation, `super().__init__`, reuse without duplication | SG 9, `references/SG 9 Inheritance_V2 (Final).md`, lines 43, 115–146, 208 | Study-guide content |
 | Polymorphism: three classes, one shared method, one shared function, list + loop | SG 11, `references/SG 11 Polymorphism_V2 (Final).md`, lines 38, 106–113, 116, 134, 138 | Study-guide content |
-| Abstraction: ABC + `@abstractmethod`, contract, failure-by-design instantiation | SG 12, *Abstraction (The Need-to-Know Principle)*, lines 66–67, 116–124, 166–196, 245 | Study-guide content |
+| Abstraction: ABC + `@abstractmethod`, contract, failure-by-design instantiation | SG 12, *Abstraction*, lines 66–67, 116–124, 166–196, 245 | Study-guide content |
 | The four scenarios (Thermostat, Person/Teacher, city transport, Notifications), all exact strings, ranges, defaults, and the behavior-led no-skeleton shape | — | **Proposed PyPractical extension** |
 | Grading `main()` output, the extra-compatible-object test, `__bases__` structure test, abstract-instantiation tests | — | **Proposed PyPractical extension** |
 

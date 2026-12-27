@@ -3,7 +3,7 @@
 **Status:** Proposal for owner review — not started, not authorized to execute yet
 **Scope:** `Family-080-Abstraction/` (4 problems) + the documents that describe it
 **Explicitly out of scope:** any other family, any study-guide file in `references/`, `tools/verify.py`
-**Source alignment:** SG 12, *Abstraction (The Need-to-Know Principle)*
+**Source alignment:** SG 12, *Abstraction*
 
 ---
 
