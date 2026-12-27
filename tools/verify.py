@@ -55,6 +55,7 @@ EXPECTED_FOLDERS = [
     "Family-030-Classes-and-Objects",
     "Family-040-Encapsulation",
     "Family-050-Inheritance",
+    "Family-055-Encapsulation-Inheritance",
     "Family-060-Method-Overriding",
     "Family-070-Polymorphism",
     "Family-080-Abstraction",
