@@ -63,7 +63,7 @@ class for K-Upp runner compatibility.
 | `aggregation_to_composition` (constructs copies) | 4, 7, 8 |
 | `no_shared_artwork` (copy on `add_artwork`) | 4, 7 |
 | `shared_display_list` (class-level `artworks = []`) | 7, 8 |
-| `removed_artwork_broken` (no-op / returns list) | 5, 6 |
+| `removed_artwork_broken` (no-op / returns list / breaks artwork) | variant-dependent: 5, 6 (no-op); 7, 8 (returns list); 8 (breaks artwork) |
 | `constructor_param_order` (value and title swapped) | 2, 3, 6 |
 
 ## Common Student Mistakes

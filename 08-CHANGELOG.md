@@ -177,9 +177,9 @@ Release Date:
   `tools/check_examples.py` **71 PASS / 0 MISMATCH**.
 * Per-assessment CPython suites: **8 / 10 / 10 / 14 OK** on `solution.py`;
   unfilled starter substituted for solution scores **0/N** in every folder.
-* §6.2 relationship mutation matrix (25 named variants) run in isolated
-  scratch copies; every variant fails at least one relevant test; no vacuous
-  test required rewriting.
+* §6.2 relationship mutation matrix (24 named relationship mutations, plus
+  unfilled starters) run in isolated scratch copies; every variant fails at
+  least one relevant test; no vacuous test required rewriting.
 * K-Upp `renderMarkdown(text, {mermaid: true})` probe on converted
   `question_text`: `hasMermaid: true` and no `<del>` in contract lines.
 
