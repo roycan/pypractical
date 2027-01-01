@@ -1,0 +1,25 @@
+title: Field Trip Fare Audit
+
+family: UML-to-Python-Implementation
+
+difficulty: 3/5
+
+estimated_time: 20 minutes
+
+language: Python
+
+concepts:
+  - UML class diagram
+  - classes
+  - constructors
+  - public attributes
+  - dependency
+  - method parameter collaboration
+  - duck typing
+  - object state
+
+grading: automatic unittest
+
+classroom_tested: false
+
+version: 1.0
