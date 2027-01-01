@@ -129,6 +129,68 @@ YYYY-MM-DD
 
 # Actual Releases
 
+## Version 0.8.0 — Family 200 Q4 UML-to-Python Implementation Assessments
+
+Release Date:
+
+2027-01-01
+
+### Added
+
+* `Family-200-UML-to-Python-Implementation/` — new Q4 family with four
+  **non-isomorphic** assessments sharing one capability: read a published UML
+  `classDiagram` (with visibility, multiplicities, inheritance, aggregation,
+  composition, dependency) plus a self-sufficient plain-text Contract Legend,
+  and write every class from scratch against a skeleton-free starter.
+  Family 200 is separate from Family 180 (whose scope deliberately excludes
+  visibility, multiplicities, and more than two classes) and Family 190
+  (behavior-led with no published UML structure).
+* `01-Museum-Loan-Display` (Band 2, `3/5`, ~20 min, 8 tests / 8 points) —
+  aggregation `Display "0..*" o-- "0..*" Artwork`, identity-based storage,
+  shared membership across displays, independently usable artworks.
+* `02-Greenhouse-Sensor-Bay` (Band 2, `3/5`, ~25 min, 10 tests / 10 points) —
+  composition `Bay "1" *-- "2..*" Sensor`, whole-created owned stateful parts,
+  floor `mean()`, no cross-bay mutable state leakage, `Bay.record` delegation.
+  `test_no_sensor_is_passed_into_constructor` uses only the three published
+  positional arguments with no private implementation introspection.
+* `03-Field-Trip-Fare-Audit` (Band 2, `3/5`, ~20 min, 10 tests / 10 points) —
+  dependency `Auditor "1" ..> "1" RegularFare` and `GroupFare`, one
+  `policy.quote(trip)` call per `audit()`, no stored collaborator or trip.
+* `04-Museum-Exhibition-Service` (Band 4 with Band 2 UML delivery, `4/5`,
+  ~50 min, 14 tests / 14 points) — eight classes interlocking inheritance
+  (`CollectionItem <|-- Painting`, `Sculpture`), aggregation, composition and
+  dependency in one `Curator.stage(...)` workflow; protected `_` state.
+* Every canonical `problem.md` publishes a Mermaid `classDiagram` and an
+  exhaustive plain-text Contract Legend, has no `starter.py` reference in
+  student-facing text, and has a `## Example` ```text block matching
+  `solution.py` stdout; student classes never print.
+* Family 200 registered in `tools/verify.py` (`VALID_FAMILY_NUMBERS`,
+  `EXPECTED_FOLDERS`); `OOP_ASSESSMENT_PROGRESSION.md` (Draft 1.0: §3, §4,
+  §5.4, §7, §8, §9, §10, §11, §12); root `README.md` (tree + Round 6);
+  `inceptions/context.md` (file map, Round 6 row, current totals).
+
+### Verified
+
+* Gate R **PASS**; Gate ALL **71 | 71 PASS | 0 FAIL**;
+  `run_all_tests.sh` **71 folders OK / 0 FAILED / 800 tests**
+  (758 + 8 + 10 + 10 + 14); `tools/test_verify_checks.py` **22/22**;
+  `tools/check_examples.py` **71 PASS / 0 MISMATCH**.
+* Per-assessment CPython suites: **8 / 10 / 10 / 14 OK** on `solution.py`;
+  unfilled starter substituted for solution scores **0/N** in every folder.
+* §6.2 relationship mutation matrix (25 named variants) run in isolated
+  scratch copies; every variant fails at least one relevant test; no vacuous
+  test required rewriting.
+* K-Upp `renderMarkdown(text, {mermaid: true})` probe on converted
+  `question_text`: `hasMermaid: true` and no `<del>` in contract lines.
+
+### Status
+
+* `classroom_tested: false` for all four assessments. These are **drafts for
+  teacher review**: no classroom run or logged-in LMS activity has been
+  performed; difficulty and timing are provisional. SG 9 and SG 15 are
+  bibliographic/pedagogical references only; no institutional study-guide
+  material is reproduced.
+
 ## Version 0.7.0 — SG24–SG28 Assessment Portfolio Dispositions
 
 Release Date:

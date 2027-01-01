@@ -100,7 +100,8 @@ PyPractical/
 ├── Family-160-Class-Based-Collection-Grouping/ (SG 19 — Band 3)
 ├── Family-170-Structured-Text-Parsing/ (SG 20 — Band 3)
 ├── Family-180-UML-Based-Class-Implementation/ (SG 15 — Band 2)
-└── Family-190-OOP-From-Scratch-Bridge/ (from-scratch formative practice)
+├── Family-190-OOP-From-Scratch-Bridge/ (from-scratch formative practice)
+└── Family-200-UML-to-Python-Implementation/ (Q4 — Bands 2 and 4; non-isomorphic)
 ```
 
 Each family groups equivalent practical assessments (same concept and
@@ -196,6 +197,21 @@ the starter carries no class and no signatures — under the new SPEC-005 §2b
 practice-problem shape. These are practice activities, not band
 assessments: no capability band is assigned, no band definition changes,
 and no existing family changes. 30 tests total (8 / 7 / 8 / 7).
+
+## Round 6 — Q4 UML-to-Python Implementation (started)
+
+**Started 2027-01-01:** `Family-200-UML-to-Python-Implementation` — four
+**non-isomorphic** assessments in a single UML-contract capability (the
+Family 150 / Family 190 explicit exception to the equivalent-assessments
+convention): `01-Museum-Loan-Display` (Band 2, aggregation, 8 tests),
+`02-Greenhouse-Sensor-Bay` (Band 2, composition, 10 tests),
+`03-Field-Trip-Fare-Audit` (Band 2, dependency, 10 tests) and
+`04-Museum-Exhibition-Service` (Band 4, inheritance + aggregation +
+composition + dependency, 14 tests) — 42 tests / 42 points total. Each
+`problem.md` publishes a Mermaid `classDiagram` plus a self-sufficient
+plain-text Contract Legend; starters carry no class or function stub.
+Drafts for teacher review (`classroom_tested: false`); SG 9 and SG 15 are
+bibliographic/pedagogical references only.
 
 ---
 
