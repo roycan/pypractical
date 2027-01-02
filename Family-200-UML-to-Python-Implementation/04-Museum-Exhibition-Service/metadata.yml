@@ -1,0 +1,25 @@
+title: Museum Exhibition Service
+
+family: UML-to-Python-Implementation
+
+difficulty: 4/5
+
+estimated_time: 50 minutes
+
+language: Python
+
+concepts:
+  - UML class diagram
+  - inheritance
+  - protected attributes
+  - aggregation
+  - composition
+  - dependency
+  - delegation
+  - object identity
+
+grading: automatic unittest
+
+classroom_tested: false
+
+version: 1.0

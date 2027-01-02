@@ -1,0 +1,25 @@
+title: Greenhouse Sensor Bay
+
+family: UML-to-Python-Implementation
+
+difficulty: 3/5
+
+estimated_time: 25 minutes
+
+language: Python
+
+concepts:
+  - UML class diagram
+  - classes
+  - constructors
+  - public attributes
+  - composition
+  - owned parts
+  - delegation
+  - integer floor division
+
+grading: automatic unittest
+
+classroom_tested: false
+
+version: 1.0

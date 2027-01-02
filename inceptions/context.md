@@ -38,6 +38,9 @@ Key facts:
   progress. Round 5 (2026-12-19) added `Family-190-OOP-From-Scratch-Bridge` — four
   from-scratch formative practice problems, 30 tests; current totals: 67 problem folders,
   758 tests green (verified by `tools/verify.py all` and `./run_all_tests.sh`).
+  Round 6 (2027-01-01) added `Family-200-UML-to-Python-Implementation` — four
+  non-isomorphic Q4 UML-to-Python assessments, 42 tests; current totals:
+  71 problem folders, 800 tests green.
 
 ---
 
@@ -171,6 +174,18 @@ All links are relative from `inceptions/` (hence the `../` prefix).
   the starter carries no class or signatures, the statement publishes
   interface and behavior, and students write the classes from scratch.
   Practice activities, not band assessments. 30 tests (8/7/8/7)
+- [`Family-200-UML-to-Python-Implementation/`](../Family-200-UML-to-Python-Implementation/README.md)
+  — **Q4 UML-to-Python Implementation** (created 2027-01-01). Four
+  non-isomorphic assessments in one UML-contract capability (Bands 2 and 4):
+  `01-Museum-Loan-Display` (aggregation, 8 tests),
+  `02-Greenhouse-Sensor-Bay` (composition, 10 tests),
+  `03-Field-Trip-Fare-Audit` (dependency, 10 tests),
+  `04-Museum-Exhibition-Service` (inheritance + aggregation + composition +
+  dependency, 14 tests). Each `problem.md` carries a Mermaid `classDiagram`
+  plus a self-sufficient plain-text Contract Legend; skeleton-free starters;
+  42 tests / 42 points; `classroom_tested: false`. Separate from Family 180
+  (two classes, one association, no visibility/multiplicity/inheritance) and
+  Family 190 (behavior-led, no UML). SG 9 / SG 15 bibliographic references only
 - `examples/` — legacy pre-spec snippets (parking-garage, internet-cafe, tv-recording);
   kept as-is, superseded by the canonical `Family-NN/` versions
 
@@ -693,6 +708,7 @@ flowchart TD
 | Round 3 — Data handling | SG 18 (files) → 19 (analysis) → 20 (JSON); needs a file-I/O fixture pattern | 🟡 Started 2026-12-14 — Family 140 (filtering) + Family 150 (cleaning) + Family 160 (grouping, 2026-12-17) + Family 170 (structured text parsing, function-based, 2026-12-17), all in-memory with no file I/O; file-I/O fixture pattern still needed |
 | Round 4 — Band 2 design-to-code | SG 15 Annex C → implement a supplied UML class diagram as Python | 🟡 Started 2026-12-18 — Family 180 (UML-based class implementation), first assessment `01-Cookie-Order`; SG 15's own diagram-drawing task stays human-reviewed |
 | Round 5 — OOP from-scratch practice | Bridge practices: write the classes from scratch against behavior-only statements (SPEC-005 §2b) | ✅ Complete (2026-12-19) — Family 190 (4 problems, 30 tests: 8/7/8/7); formative practice, not band assessments |
+| Round 6 — Q4 UML-to-Python implementation | Non-isomorphic UML-contract suite: aggregation, composition, dependency, integrative | 🟡 Started 2027-01-01 — Family 200 (4 problems, 42 tests: 8/10/10/14; Bands 2 and 4); Mermaid + plain-text Contract Legend, skeleton-free starters; drafts for teacher review, `classroom_tested: false` |
 
 > **Round 2 outcome:** 40 problems (1 function reference + 39 OOP), 240 files, 473 tests — all pass via `python3 -m unittest tests` in every folder. Families were renumbered to match teaching order: Family-020-Intro-OOP now covers SG 3, and the TV Recorder moved to Family-030-Classes-and-Objects. The `tests.py` main guards are commented out for LMS compatibility (verify with `python3 -m unittest tests`).
 
