@@ -191,6 +191,57 @@ Release Date:
   bibliographic/pedagogical references only; no institutional study-guide
   material is reproduced.
 
+### Correction note (2027-01-02) — PR #5 quality revision
+
+The Version 0.8.0 entries above are preserved verbatim as the historical
+record. Four corrections apply to the current state:
+
+1. **Dependency notation:** assessments 03 and 04 use plain dashed dependency
+   arrows (`Auditor ..> RegularFare : uses per audit`,
+   `Auditor ..> GroupFare : uses per audit`,
+   `Curator ..> ThresholdPolicy : uses per stage call`) with **no multiplicity
+   ends**. The per-call collaborator, exact collaborator method invoked,
+   non-retention as a permanent association, and different collaborators on
+   successive calls are **behavioral requirements** in the plain-text Contract
+   Legends, not UML multiplicities. All other relationships, visibilities and
+   multiplicities are unchanged.
+2. **Mutation count reconciliation:** the 0.8.0 summary line "24 named
+   relationship mutations, plus unfilled starters" was an undercount of the
+   independent verification set. The reproducible breakdown is:
+   - **24 named relationship mutations** from blueprint §6.2: 01 = 5
+     (`aggregation_to_composition`, `no_shared_artwork`, `shared_display_list`,
+     `removed_artwork_broken`, `constructor_param_order`), 02 = 5
+     (`composition_to_aggregation`, `shared_readings_list`,
+     `record_not_delegated`, `float_mean`, `total_readings_sums_values`),
+     03 = 5 (`dependency_to_association`, `policy_cached_first`,
+     `policy_ignored_hardcoded`, `no_quote_call`, `trip_stored`), 04 = 9
+     (`drop_inheritance`, `drop_super`, `aggregation_to_composition`,
+     `composition_to_aggregation`, `shared_case_state`, `dependency_stored`,
+     `policy_ignored`, `capacity_ignored`, `staged_count_not_incremented`) —
+     5 + 5 + 5 + 9 = 24.
+   - **2 additional targeted cases** from independent verification:
+     `break-on-remove` (01: `remove_artwork` pops the matching `Artwork` and
+     mutates its `insured_value = 0`, caught by test 8) and
+     `stage-skip-policy-call` (04: `Curator.stage` skips the
+     `policy.is_display_ready(item)` gate, caught by tests 8, 10, 11).
+   - **26 mutation cases total**, all caught in isolated scratch copies
+     (0 vacuous); the 24 blueprint cases retain exact CPython/Brython
+     failing-test-name parity.
+   - **Unfilled-startup starter checks** (0/8, 0/10, 0/10, 0/14) are tested
+     **separately** and are **not** counted as relationship mutations.
+3. **K-Upp renderer current state:** Mermaid PR #2 is merged on k-upp
+   `origin/main` (`bd00d4c`; main `a9e6167`, vendored Mermaid 11.17.2).
+   Offline `renderMarkdown(text, {mermaid: true})` and vendored `mermaid.parse`
+   probes cover all four corrected diagrams; no live student session claimed.
+   The plain-text Contract Legend stays in all four assessments as a
+   self-sufficient fallback.
+4. **Band 4 clarification:** Assessment 04's intended capability is Band 4
+   (implement multiple interacting objects); the supplied UML design is a
+   Band 2-style design-to-code contract and does not demote the assessment to
+   Band 2 or raise it to Band 6. Framework unchanged; all 4 assessment names,
+   objectives, difficulties, points (8/10/10/14 = 42) and the single-TestCase
+   convention are unchanged.
+
 ## Version 0.7.0 — SG24–SG28 Assessment Portfolio Dispositions
 
 Release Date:

@@ -1,6 +1,6 @@
 # OOP Assessment Progression
 
-**Status:** Draft 1.0 — for owner review
+**Status:** Draft 1.1 — for owner review
 **Applies to:** Class-based (OOP) assessments in PyPractical
 **Companion to:** SPEC-005 ([`43-oop-class-spec.md`](43-oop-class-spec.md)) and
 SPEC-004 ([`42-unittest-spec.md`](42-unittest-spec.md))
@@ -240,8 +240,10 @@ one-primary-learning-objective rule in [`03-DESIGN_PRINCIPLES.md`](03-DESIGN_PRI
   `Family-200-UML-to-Python-Implementation/04-Museum-Exhibition-Service` —
   eight classes interlocking inheritance, aggregation, composition and
   dependency in one `Curator.stage(...)` workflow; design given as a published
-  UML contract (Band 2 delivery), student owns every class and their wiring
-  (Band 4 capability), so it is not Band 6.
+  UML contract (Band 2-style design-to-code delivery), student owns every
+  class and their wiring (Band 4 capability). Supplying the design does
+  **not** reduce the assessment to Band 2 nor make it Band 6: the intended
+  capability is Band 4 (implement multiple interacting objects).
 
 ### Band 5 — Implement ABC contracts and concrete subclasses
 
@@ -450,23 +452,23 @@ classDiagram
     Library "1" o-- "*" Book : books
 ```
 
-> **Support status — verified against the k-upp LMS source, not assumed:**
-> On k-upp `origin/mermaid-code-activities` (PR #2, **unmerged** on
-> `origin/main`), Mermaid **does render in `code_py` instructions**:
-> `lib/routes/activity-runner.js:142-152` and `174-185` call
-> `renderMarkdown(q.question_text || '', { mermaid: true })`,
-> `lib/markdown-render.js` rewrites
-> `<pre><code class="language-mermaid">` into `<div class="mermaid">`, and
-> `views/activity_code_py.ejs:62-65` includes the vendored Mermaid partial
-> (Mermaid 11.17.2, no CDN, CSP `'self'`). A live `renderMarkdown` probe on
-> PR #2 HEAD returns `hasMermaid: true` with `<div class="mermaid">classDiagram
-> …</div>` and no `<del>` inside fenced or backticked `~T~` generics.
+> **Support status — current state, verified read-only against k-upp
+> `origin/main` (PR #2 merged at `bd00d4c`; main `a9e6167`):** Mermaid
+> **renders in `code_py` instructions** on main:
+> `lib/routes/activity-runner.js:110-112`, `125-131`, `146-149` and `178-181`
+> call `renderMarkdown(text, { mermaid: true })`; `lib/markdown-render.js:30-63`
+> rewrites `<pre><code class="language-mermaid">` into `<div class="mermaid">`
+> and sets `hasMermaid`; `views/activity_code_py.ejs:64` includes
+> `views/partials/mermaid.ejs`, which loads locally vendored Mermaid 11.17.2
+> (no CDN, CSP `'self'`). Offline `renderMarkdown` probes on converted
+> `question_text` for all four Family 200 assessments return
+> `hasMermaid: true` with one `<div class="mermaid">classDiagram …</div>` each
+> and 0 `<del>` in any contract line; all four corrected `classDiagram`
+> fences parse with the current main vendored `mermaid.parse`. No live student
+> session was claimed.
 >
-> **Fallback while PR #2 is unmerged on `origin/main`:** on the current main
-> path `code_py` instructions are plain `white-space: pre-wrap` text with no
-> Mermaid.js, and the documented plain-text conversion strips Markdown markers
-> and indents fence contents. Therefore every diagram-led problem (all four
-> Family 200 assessments) also publishes a **self-sufficient plain-text
+> **Fallback when the diagram is unavailable:** every diagram-led problem
+> (all four Family 200 assessments) publishes a **self-sufficient plain-text
 > Contract Legend** beside the Mermaid fence in `problem.md`: a student seeing
 > only the legend has every class name, visibility, type, constructor order,
 > method signature, return rule, multiplicity and relationship semantic
@@ -562,7 +564,7 @@ a required curriculum path.
 | 6 | Cookie Order — UML → implement the classes (Family 180 Problem 01) | 2 | SG 15 Annex C (lines 401, 403, 456) | Design ownership begins; the diagram is supplied and the code is graded |
 | 7 | Museum Loan Display — UML aggregation (Family 200 Problem 01) | 2 | Proposed PyPractical extension (SG 9 / SG 15 pedagogical reference only) | `o--`, `0..*` at both ends; shared identity and independently usable parts |
 | 8 | Greenhouse Sensor Bay — UML composition (Family 200 Problem 02) | 2 | Proposed PyPractical extension | `*--`, `1` to `2..*`; whole-created stateful parts, no cross-whole leakage |
-| 9 | Field Trip Fare Audit — UML dependency (Family 200 Problem 03) | 2 | Proposed PyPractical extension | `..>`, `1` per call / `0` stored; per-call collaborator, no stored link |
+| 9 | Field Trip Fare Audit — UML dependency (Family 200 Problem 03) | 2 | Proposed PyPractical extension | `..>` (no multiplicity on dependency arrows); policy supplied as parameter, exact collaborator method called during invocation, no permanent association stored |
 | 10 | Museum Exhibition Service — UML integrative capstone (Family 200 Problem 04) | 4 | Proposed PyPractical extension | Inheritance + aggregation + composition + dependency in one workflow |
 | 11 | ABC contract → concrete subclasses, then students find the parent | 5 | SG 12 (lines 66, 167) + SG 15 line 403 | Interface ownership |
 | 12 | Polymorphic data-analysis extension / design-to-code project | 6 | SG 19 line 92 + SG 16 line 158 | Highest independence |
@@ -818,16 +820,17 @@ Before publishing an OOP problem, confirm:
 
 1. Migration of `Family-080-Abstraction` from `NotImplementedError` to the
    `abc` module — plan prepared separately for owner review; not started.
-2. Mermaid in `code_py` instructions — **resolved by source and live
-   `renderMarkdown` inspection on k-upp `origin/mermaid-code-activities`
-   (PR #2, unmerged on `origin/main`)** (§5.4): PR #2 renders
-   `classDiagram` fences in `code_py` instructions with vendored Mermaid
-   11.17.2 (`hasMermaid: true`, no CDN). Decision for diagram-led Family 200:
-   ship a Mermaid fence **plus** a self-sufficient plain-text Contract Legend
-   in every `problem.md`, so the main-path plain-text conversion remains
-   fully solvable until PR #2 merges; keep `~T~` generics inside fences or
-   backticks to avoid `<del>` strikethrough. No companion
-   `material_markdown` activity or image export is required.
+2. Mermaid in `code_py` instructions — **resolved and merged on k-upp
+   `origin/main` (PR #2 merged at `bd00d4c`, main `a9e6167`; verified by
+   read-only source inspection and offline `renderMarkdown` + vendored
+   Mermaid 11.17.2 `parse` probes)** (§5.4): main renders `classDiagram`
+   fences in `code_py` instructions (`hasMermaid: true`, no CDN). Decision
+   for diagram-led Family 200 stands: ship a Mermaid fence **plus** a
+   self-sufficient plain-text Contract Legend in every `problem.md` as a
+   fallback whenever the diagram is unavailable; keep `~T~` generics inside
+   fences or backticks to avoid `<del>` strikethrough. No companion
+   `material_markdown` activity or image export is required. No live student
+   session claimed.
 3. For Band 3, does any pilot actually need *genuine* file persistence? The
    rule now allows either form (virtual-filesystem round-trip or in-memory seed)
    chosen by environment support, and single-file submission makes the file form
@@ -864,3 +867,4 @@ Before publishing an OOP problem, confirm:
 | 0.8 | 2026-12-18 | SG 23 Activity 1 reclassified (owner decision): removed from the recommended assessment order (former rows 2 and 7, rows renumbered 1–8), removed from Band 1's study-guide sources, and its Band 4 citation replaced with an explicit "not assigned to this band" note; §8 moves it out of **Automated Python** into a new **Human-reviewed documentation** row. Its objective is comments, class/attribute docstrings and README prose, the guide marks it non-graded, and the printed example omits the `Book` class its main program uses — no programming objective or `Book` behavior was invented to justify grading. SG 23 traceability retained in §8 and §9; no family, assessment or band assignment created |
 | 0.9 | 2026-12-18 | Family 180 — UML-Based Class Implementation created for Band 2 (owner decision): audit heading/intro and new audit row, Band 2 "Shipped" bullet, recommended-order row 6, audit conclusions (Band 2 split from Family 030; Family 030 keeps Band 1 and its objective), Family 030 band column `1, 2` → `1`, §8 note that SG 15 Annex C stays human-reviewed, two provenance rows, open question 4, and this history. First assessment `01-Cookie-Order` — two related classes from one supplied Mermaid diagram, one association, no inheritance/visibility/multiplicity, structure only in the diagram, behavior only in the statement, skeleton-free starter |
 | 1.0 | 2027-01-01 | Family 200 — UML-to-Python Implementation added as a non-isomorphic Band 2/4 suite: §3 Band 2 second shipped family and Band 4 UML-contract analogue, §4 difficulty note (`3/5`, `3/5`, `3/5`, `4/5`), §5.4 Mermaid support status updated to PR #2 HEAD with self-sufficient plain-text Contract Legend fallback, §7 recommended order rows 7–10 (previous rows 7–8 → 11–12), Family 190 audit row and Family 200 audit row plus conclusions, §8 delivery-mode note, §9 provenance row, §10 checklist line, §11 open question 2 resolved and open question 4 updated, and this history. Four draft assessments (42 tests / 42 points), `classroom_tested: false` |
+| 1.1 | 2027-01-02 | Current-state correction (no framework or band reclassification): §3 Band 4 analogue clarified (Band 4 capability with Band 2-style supplied design, neither demoted to Band 2 nor raised to Band 6), §5.4 and §11 updated to k-upp `origin/main` where Mermaid PR #2 is merged (offline renderer + vendored Mermaid 11.17.2 parse probes; plain-text Contract Legend retained as fallback; no live student session), §7 row 9 dependency notation corrected to plain `..>` with behavioral per-call/non-storage wording; 1.0 history row left intact as historical |

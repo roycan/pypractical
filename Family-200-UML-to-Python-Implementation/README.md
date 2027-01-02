@@ -30,8 +30,10 @@ different relationship semantics and increasing collaboration breadth
    shared part identity across wholes, independently usable parts.
 2. `02-Greenhouse-Sensor-Bay` — **composition** (`*--`, `1` to `2..*`),
    whole-created owned parts with mutable state and no cross-whole leakage.
-3. `03-Field-Trip-Fare-Audit` — **dependency** (`..>`, `1` per call, `0`
-   stored), per-call collaborator invoked and never retained.
+3. `03-Field-Trip-Fare-Audit` — **dependency** (`..>`, no multiplicity on
+   dependency arrows): the policy is supplied as a method parameter, the exact
+   collaborator method is called during that invocation, and no permanent
+   association is retained.
 4. `04-Museum-Exhibition-Service` — **integrative** capstone combining
    inheritance (`<|--`), aggregation, composition, and dependency in one
    `Curator.stage(...)` workflow across eight classes.
@@ -102,13 +104,23 @@ suite, equal weight, one point per passing test. Point banners are a
 staging-time decision matching the activity's configured `points_possible`
 and do not appear in the canonical `problem.md` files.
 
+### Band 4 clarification for Assessment 04
+
+Assessment 04's intended capability is **Band 4 (implement multiple
+interacting objects)**: eight classes interlocked in one `Curator.stage(...)`
+workflow, with the student owning every class and their wiring. The UML design
+is supplied as a **Band 2-style design-to-code contract**. Supplying that
+design does **not** reduce the assessment to Band 2 nor make it Band 6 (the
+student does not own the design decisions). The capability-band framework is
+unchanged.
+
 ## Assessment Variants
 
 | # | Problem | Relationship focus | Band | Status |
 |---|---|---|---|---|
 | 01 | 01-Museum-Loan-Display | Aggregation `o--`, `0..*` / `0..*` | 2 | Complete draft |
 | 02 | 02-Greenhouse-Sensor-Bay | Composition `*--`, `1` / `2..*` | 2 | Complete draft |
-| 03 | 03-Field-Trip-Fare-Audit | Dependency `..>`, `1` per call, `0` stored | 2 | Complete draft |
+| 03 | 03-Field-Trip-Fare-Audit | Dependency `..>`, parameter-supplied per call, no stored association | 2 | Complete draft |
 | 04 | 04-Museum-Exhibition-Service | Inheritance + aggregation + composition + dependency | 4 | Complete draft |
 
 ## Learning Progression
@@ -148,17 +160,33 @@ and do not appear in the canonical `problem.md` files.
   `ast`, `tokenize`, or `getsource`; no `assertRaises(..., msg=...)`.
 - `try: from solution import ... except ModuleNotFoundError: pass` guard and
   commented-out main guard for injected-browser grading.
+- **Mutation verification (2027-01-02 reconciliation):** **26 mutation
+  cases** = 24 named relationship mutations from the blueprint §6.2 matrix
+  (01: 5, 02: 5, 03: 5, 04: 9) + 2 additional targeted cases identified in
+  independent verification (`break-on-remove`, `stage-skip-policy-call`). All
+  26 are caught in isolated scratch copies (0 vacuous). Unfilled-startup
+  starter checks (0/8, 0/10, 0/10, 0/14) are tested **separately** and are
+  **not** counted as relationship mutations. See `08-CHANGELOG.md` dated
+  correction note under Version 0.8.0.
 - No imports, file I/O, network, `time.sleep`, or printing in student classes;
   `solution.py` carries an `if __name__ == "__main__":` demo whose stdout
   matches `## Example`'s ```text block exactly.
 
 ## Rendering and Runtime Readiness
 
-- On k-upp `origin/mermaid-code-activities` (PR #2, unmerged on
-  `origin/main`), `renderMarkdown(q.question_text, {mermaid: true})` renders
-  the Mermaid fence in `code_py` instructions (`hasMermaid: true`). Until PR
-  #2 merges, the plain-text Contract Legend alone is sufficient to solve
-  every assessment; conversion indents the fence as labelled Mermaid source.
+- **Current state (verified read-only on k-upp `origin/main`, PR #2 merged
+  at `bd00d4c`, main `a9e6167`):** `lib/routes/activity-runner.js` calls
+  `renderMarkdown(q.question_text || '', {mermaid: true})` for `code_py`
+  instructions; `lib/markdown-render.js` rewrites `language-mermaid` fences
+  into `<div class="mermaid">`, and `views/activity_code_py.ejs` includes
+  `views/partials/mermaid.ejs`, which loads locally vendored Mermaid 11.17.2
+  (no CDN). Offline `renderMarkdown` probes on converted `question_text` for
+  all four problems return `hasMermaid: true`, 1 `<div class="mermaid">` each
+  and 0 `<del>` in any contract line, and all four corrected `classDiagram`
+  fences parse with the current main vendored `mermaid.parse`. No live student
+  session was run. The **plain-text Contract Legend remains in all four
+  assessments as a self-sufficient fallback** whenever the diagram is
+  unavailable.
 - Brython 3.12.3 (Python 3.12.0) runtime: no unavailable imports, no disk
   files; f-strings, `super()`, `issubclass`, `assertIs`, and `__dict__`
   identity checks are runtime-safe.
@@ -178,3 +206,4 @@ extension**; SG 15's own diagram-drawing task remains human-reviewed.
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2027-01-01 | Initial draft suite: four non-isomorphic Band 2/4 UML-to-Python assessments (aggregation, composition, dependency, integrative), Mermaid + plain-text Contract Legend, skeleton-free starters, 42 equal-weight tests; `classroom_tested: false` |
+| 1.1 | 2027-01-02 | Quality revision: removed submission mechanics from student-facing text; corrected dependency arrows to plain `..>` with behavioral per-call/non-storage rules in Contract Legends; narrowed 04 non-storage test to `curator.__dict__`; strengthened existing 01/04 tests and 02 Class Specification; updated current-state renderer docs to k-upp main (PR #2 merged); reconciled mutation count to 26 relationship cases plus separately tested unfilled starters; clarified Band 4 capability for 04 |
