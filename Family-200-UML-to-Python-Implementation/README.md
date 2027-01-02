@@ -174,8 +174,8 @@ unchanged.
 
 ## Rendering and Runtime Readiness
 
-- **Current state (verified read-only on k-upp `origin/main`, PR #2 merged
-  at `bd00d4c`, main `a9e6167`):** `lib/routes/activity-runner.js` calls
+- **Current state (verified read-only on k-upp `origin/main`, Mermaid PR #1
+  merged at `bd00d4c`, main `a9e6167`):** `lib/routes/activity-runner.js` calls
   `renderMarkdown(q.question_text || '', {mermaid: true})` for `code_py`
   instructions; `lib/markdown-render.js` rewrites `language-mermaid` fences
   into `<div class="mermaid">`, and `views/activity_code_py.ejs` includes

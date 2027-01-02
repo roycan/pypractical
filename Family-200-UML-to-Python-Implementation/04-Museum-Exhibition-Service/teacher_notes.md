@@ -9,8 +9,9 @@ Implement a multi-class UML system in which **inheritance, aggregation,
 composition, and dependency interact in one workflow**, with no supplied class
 implementations.
 
-Band 4 (`OOP_ASSESSMENT_PROGRESSION.md` §3, UML contract from Band 2);
-`4/5` from Band 4's own row in §4 (high collaboration breadth, collection
+Band 4 capability; supplied UML design is Band 2-style design-to-code
+(neither demotes nor elevates; `OOP_ASSESSMENT_PROGRESSION.md` §3). `4/5`
+from Band 4's own row in §4 (high collaboration breadth, collection
 state, medium reading load, design given as UML).
 
 ## What Is Supplied vs What the Student Writes

@@ -453,7 +453,7 @@ classDiagram
 ```
 
 > **Support status — current state, verified read-only against k-upp
-> `origin/main` (PR #2 merged at `bd00d4c`; main `a9e6167`):** Mermaid
+> `origin/main` (Mermaid PR #1 merged at `bd00d4c`; main `a9e6167`):** Mermaid
 > **renders in `code_py` instructions** on main:
 > `lib/routes/activity-runner.js:110-112`, `125-131`, `146-149` and `178-181`
 > call `renderMarkdown(text, { mermaid: true })`; `lib/markdown-render.js:30-63`
@@ -821,7 +821,7 @@ Before publishing an OOP problem, confirm:
 1. Migration of `Family-080-Abstraction` from `NotImplementedError` to the
    `abc` module — plan prepared separately for owner review; not started.
 2. Mermaid in `code_py` instructions — **resolved and merged on k-upp
-   `origin/main` (PR #2 merged at `bd00d4c`, main `a9e6167`; verified by
+   `origin/main` (Mermaid PR #1 merged at `bd00d4c`, main `a9e6167`; verified by
    read-only source inspection and offline `renderMarkdown` + vendored
    Mermaid 11.17.2 `parse` probes)** (§5.4): main renders `classDiagram`
    fences in `code_py` instructions (`hasMermaid: true`, no CDN). Decision

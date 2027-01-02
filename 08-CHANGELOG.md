@@ -229,8 +229,8 @@ record. Four corrections apply to the current state:
      failing-test-name parity.
    - **Unfilled-startup starter checks** (0/8, 0/10, 0/10, 0/14) are tested
      **separately** and are **not** counted as relationship mutations.
-3. **K-Upp renderer current state:** Mermaid PR #2 is merged on k-upp
-   `origin/main` (`bd00d4c`; main `a9e6167`, vendored Mermaid 11.17.2).
+3. **K-Upp renderer current state:** Mermaid rendering is merged on k-upp
+   `origin/main` via PR #1 (`bd00d4c`; main `a9e6167`, vendored Mermaid 11.17.2).
    Offline `renderMarkdown(text, {mermaid: true})` and vendored `mermaid.parse`
    probes cover all four corrected diagrams; no live student session claimed.
    The plain-text Contract Legend stays in all four assessments as a
