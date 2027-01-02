@@ -92,6 +92,11 @@ class TestMuseumExhibitionService(unittest.TestCase):
         self.assertEqual(len(case.items), 1)
         self.assertIs(case.items[0], first)
         self.assertEqual(case.codes(), ["P-101"])
+        codes = case.codes()
+        codes.append("FORGED")
+        self.assertEqual(case.codes(), ["P-101"])
+        self.assertEqual(len(case.items), 1)
+        self.assertIs(case.items[0], first)
         self.assertFalse(case.accept(second))
         self.assertEqual(case.codes(), ["P-101"])
         self.assertIs(case.items[0], first)
@@ -135,14 +140,9 @@ class TestMuseumExhibitionService(unittest.TestCase):
         curator.stage(gallery, 0, exhibition, "P-101", strict)
         curator.stage(gallery, 0, exhibition, "P-101", lenient)
 
-        self.assertFalse(any(v is strict or v is lenient
+        self.assertFalse(any(v is strict or v is lenient or v is gallery
+                             or v is exhibition or v is painting
                              for v in curator.__dict__.values()))
-        self.assertFalse(any(v is gallery or v is exhibition
-                             for v in curator.__dict__.values()))
-        self.assertFalse(any(v is strict or v is lenient
-                             for v in gallery.__dict__.values()))
-        self.assertFalse(any(v is strict or v is lenient
-                             for v in exhibition.__dict__.values()))
 
     def test_stage_full_integration_success_path(self):
         painting = Painting("P-101", "Harbour Dawn", 3, "oil")

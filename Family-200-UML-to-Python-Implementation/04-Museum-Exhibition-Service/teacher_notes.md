@@ -60,7 +60,19 @@ and everything else in the submitted file.
 14. `test_shared_item_remains_usable_after_staging_in_another_exhibition`
 
 All assertions use published structure and behavior; one `unittest.TestCase`
-class for K-Upp runner compatibility; no source introspection.
+class for K-Upp runner compatibility; no source introspection. Test 7 also
+mutates the list returned by `DisplayCase.codes()` and confirms `case.items`
+and later `codes()` calls are untouched.
+
+**Why test 9 inspects `curator.__dict__`:** the problem statement explicitly
+publishes the object-state requirement "No reference to `policy`, `gallery`,
+`exhibition`, or `item` is stored on `self`". After two `Curator.stage(...)`
+calls with different `ThresholdPolicy` instances, test 9 checks identity
+(`is`) of the policy, gallery, exhibition and item against every value in
+`curator.__dict__.values()` — verifying the published `Curator` object state
+directly, without source introspection. It makes no storage assertions about
+`Gallery` or `Exhibition`: non-storage of policies on those classes is not a
+published requirement.
 
 ## Relationship mistakes caught
 
@@ -93,11 +105,14 @@ class for K-Upp runner compatibility; no source introspection.
 
 ## Assessment Type and Placement
 
-Band 4 (Implement multiple interacting objects) with the Band 2 UML contract
-as delivery format; `4/5`, equal-weight automated `unittest`, 14 tests /
-14 points (score banner is a staging-time decision matching
-`points_possible`). Not Band 6: the design is given, so the student does not
-own design decisions.
+Band 4 (Implement multiple interacting objects) is the **intended
+capability**: eight interacting classes with the student owning every class
+and their wiring. The UML design is supplied as a **Band 2-style
+design-to-code contract**; supplying that design does **not** reduce the
+assessment to Band 2 nor make it Band 6 (the student does not own the design
+decisions). `4/5`, equal-weight automated `unittest`, 14 tests / 14 points
+(score banner is a staging-time decision matching `points_possible`). The
+capability-band framework is unchanged.
 
 ## Provenance
 
@@ -110,4 +125,8 @@ only; no institutional text, diagram, or study-guide material is reproduced.
 
 `classroom_tested: false`. Draft for teacher review; no classroom run or
 logged-in LMS activity has been performed. Difficulty and timing are
-provisional.
+provisional. Mutation matrix: 9 named relationship mutations from blueprint
+§6.2 plus the targeted `stage-skip-policy-call` case = 10 of the 26
+repository-wide mutation cases (2027-01-02 reconciliation in
+`08-CHANGELOG.md`); the unfilled starter 0/14 check is tested separately,
+not counted as a relationship mutation.

@@ -17,8 +17,7 @@ them.
 
 The diagram is the authoritative source for the required class structure. The
 `Class Specification`, `Required Methods`, and `Contract Legend` publish the
-behavior and relationship rules. Write your classes in the editor as
-submitted; the submitted file is the whole submission.
+behavior and relationship rules.
 
 In Python, implement each constructor using the special `__init__` method.
 The constructor names and parameter order shown in the UML diagram specify
@@ -126,8 +125,7 @@ classDiagram
   prints nothing.
 - Constraints / assumptions: `code` and `title` are non-empty strings,
   `insured_value` is a non-negative `int`, `rate` is a positive `int`; exactly
-  two classes, no imports, no file handling, no printing, the submitted file
-  is the whole submission.
+  two classes, no imports, no file handling, no printing.
 
 ## Constraints
 
@@ -138,8 +136,6 @@ classDiagram
 - Each display starts with its own empty `artworks` list — no two displays may
   share one list.
 - No file handling, no external data files, no printing from the classes.
-- Write your classes in the editor as submitted; the submitted file is the
-  whole submission.
 
 ## Example
 

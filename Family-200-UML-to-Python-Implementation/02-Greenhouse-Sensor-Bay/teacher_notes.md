@@ -52,7 +52,10 @@ methods, and everything else in the submitted file.
 9. `test_published_visibility_and_types`
 10. `test_sensor_add_reading_and_mean_work_independently`
 
-One `unittest.TestCase` class for K-Upp runner compatibility.
+One `unittest.TestCase` class for K-Upp runner compatibility. The
+Class Specification now states explicitly that although a `Sensor` can be
+created and used independently, each `Bay` creates and owns its own `Sensor`
+objects.
 
 ## Relationship mistakes caught
 
@@ -93,4 +96,7 @@ diagram, or study-guide material is reproduced.
 
 `classroom_tested: false`. Draft for teacher review; no classroom run or
 logged-in LMS activity has been performed. Difficulty and timing are
-provisional.
+provisional. Mutation matrix: 5 named relationship mutations from blueprint
+§6.2, part of the 26 repository-wide mutation cases (2027-01-02
+reconciliation in `08-CHANGELOG.md`); the unfilled starter 0/10 check is
+tested separately, not counted as a relationship mutation.

@@ -18,8 +18,7 @@ parameters, their methods, and the relationships between them.
 
 The diagram is the authoritative source for the required class structure. The
 `Class Specification`, `Required Methods`, and `Contract Legend` publish the
-behavior and relationship rules. Write your classes in the editor as
-submitted; the submitted file is the whole submission.
+behavior and relationship rules.
 
 In Python, implement each constructor using the special `__init__` method.
 The constructor names and parameter order shown in the UML diagram specify
@@ -180,7 +179,7 @@ classDiagram
     CollectionItem <|-- Sculpture
     Exhibition "0..*" o-- "0..*" CollectionItem : items
     Gallery "1" *-- "1..*" DisplayCase : cases
-    Curator "1" ..> "1" ThresholdPolicy : is_display_ready()
+    Curator ..> ThresholdPolicy : uses per stage call
 ```
 
 ## Contract Legend
@@ -212,12 +211,13 @@ classDiagram
   (`case_count >= 1`, `capacity >= 1`); no `DisplayCase` is passed in; two
   `Gallery`s built identically have distinct `DisplayCase` objects and
   distinct per-case `items` lists with no shared mutable state.
-- **Dependency** `Curator "1" ..> "1" ThresholdPolicy : is_display_ready()`:
-  each `Curator.stage(...)` call receives one policy collaborator as a
-  parameter, calls `policy.is_display_ready(item)`, and stores **no**
-  reference to that policy (multiplicity `0` stored). Different policy
-  instances or any duck-typed object with `is_display_ready(item)` may be
-  passed on successive calls.
+- **Dependency** `Curator ..> ThresholdPolicy : uses per stage call`:
+  dependency arrows carry no multiplicity. Each `Curator.stage(...)` call
+  receives one policy collaborator as a method parameter, calls the exact
+  collaborator method `policy.is_display_ready(item)` during that invocation,
+  and stores **no** reference to that policy on `self` (not a permanent
+  association). Different policy instances or any duck-typed object with
+  `is_display_ready(item)` may be passed on successive calls.
 - **Constructors (exact positional order):**
   - `CollectionItem(code, title, condition)` → sets `_code`, `_title`,
     `_condition`.
@@ -238,7 +238,7 @@ classDiagram
   `1 <= condition <= 5`, `medium` is a non-empty string, `weight_kg > 0`,
   `case_count >= 1`, `capacity >= 1`, `1 <= threshold <= 5`, `0 <=
   case_index < case_count`; exactly eight classes, no imports, no file
-  handling, no printing, the submitted file is the whole submission.
+  handling, no printing.
 
 ## Constraints
 
@@ -249,8 +249,6 @@ classDiagram
 - `Exhibition` holds external items by identity; `Gallery` creates its own
   cases; `Curator` uses a policy per call and stores no reference to it.
 - No file handling, no external data files, no printing from the classes.
-- Write your classes in the editor as submitted; the submitted file is the
-  whole submission.
 
 ## Example
 

@@ -52,6 +52,9 @@ diagram and legend alone.
 7. `test_same_artwork_shared_by_two_displays`
 8. `test_artwork_stays_usable_after_removal_and_displays_are_independent`
 
+Test 5 also checks duplicate `code` removal with two distinct `Artwork`
+objects (first removed, second remains, `True` returned); test 6 mutates the
+list returned by `list_codes()` and confirms `Display.artworks` is untouched.
 All assertions use published structure and behavior; no source introspection
 (`inspect`, `ast`, `tokenize`, `getsource`) is used. One `unittest.TestCase`
 class for K-Upp runner compatibility.
@@ -97,4 +100,8 @@ only; no institutional text, diagram, or study-guide material is reproduced.
 
 `classroom_tested: false`. Draft for teacher review; no classroom run or
 logged-in LMS activity has been performed. Difficulty and timing are
-provisional.
+provisional. Mutation matrix: 5 named relationship mutations from blueprint
+§6.2 plus the targeted `break-on-remove` case = 6 of the 26 repository-wide
+mutation cases (2027-01-02 reconciliation in `08-CHANGELOG.md`); the unfilled
+starter 0/8 check is tested separately, not counted as a relationship
+mutation.

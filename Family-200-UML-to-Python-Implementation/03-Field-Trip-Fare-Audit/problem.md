@@ -17,8 +17,7 @@ dependency relationships between them.
 
 The diagram is the authoritative source for the required class structure. The
 `Class Specification`, `Required Methods`, and `Contract Legend` publish the
-behavior and relationship rules. Write your classes in the editor as
-submitted; the submitted file is the whole submission.
+behavior and relationship rules.
 
 In Python, implement each constructor using the special `__init__` method.
 The constructor names and parameter order shown in the UML diagram specify
@@ -93,20 +92,22 @@ classDiagram
         Auditor(name, fee)
         +audit(trip, policy) int
     }
-    Auditor "1" ..> "1" RegularFare : quote()
-    Auditor "1" ..> "1" GroupFare : quote()
+    Auditor ..> RegularFare : uses per audit
+    Auditor ..> GroupFare : uses per audit
 ```
 
 ## Contract Legend
 
-- Relationships: `Auditor "1" ..> "1" RegularFare : quote()` and
-  `Auditor "1" ..> "1" GroupFare : quote()` — **dependency (uses-a)**,
-  dashed arrow with multiplicity `1` collaborator **per `audit()` call** and
-  `0` policy references stored between calls. `Auditor` does **not** own,
-  store, or cache `policy`; it invokes `policy.quote(trip)` during the call.
-  Any object with a `quote(trip)` method works, including `RegularFare`,
-  `GroupFare`, or a test double — no inheritance or shared parent among the
-  fare classes. `Trip` is read, never modified or stored by `Auditor`.
+- Relationships: `Auditor ..> RegularFare : uses per audit` and
+  `Auditor ..> GroupFare : uses per audit` — **dependency (uses-a)**.
+  Dependency arrows carry no multiplicity: the policy is supplied as a
+  method parameter to `audit(trip, policy)`, used during that invocation by
+  calling the exact collaborator method `policy.quote(trip)`, and is **not
+  retained** as a permanent association on `self`. Successive calls can
+  receive different policy collaborators — `RegularFare`, `GroupFare`, or any
+  object with a `quote(trip)` method — with no inheritance or shared parent
+  among the fare classes. `Auditor` does not own, store, or cache `policy`;
+  `Trip` is read, never modified or stored by `Auditor`.
 - Visibility: `+` = public (`name`, `fee`, `audit_count`, `last_total`,
   `distance_km`, `passengers`, `label`, `discount`); no protected/private
   attributes.
@@ -127,7 +128,7 @@ classDiagram
 - Constraints / assumptions: `name` and `label` are non-empty strings,
   `distance_km > 0`, `passengers > 0`, `fee >= 0`, `0 <= discount <= 4` (all
   whole numbers); exactly four classes, no imports, no file handling, no
-  printing, the submitted file is the whole submission.
+  printing.
 
 ## Constraints
 
@@ -137,8 +138,6 @@ classDiagram
 - `Auditor.audit` must call `policy.quote(trip)` with the exact trip object
   and must not store either `trip` or `policy`.
 - No file handling, no external data files, no printing from the classes.
-- Write your classes in the editor as submitted; the submitted file is the
-  whole submission.
 
 ## Example
 

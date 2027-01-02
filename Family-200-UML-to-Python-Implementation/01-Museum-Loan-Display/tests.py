@@ -56,14 +56,18 @@ class TestMuseumLoanDisplay(unittest.TestCase):
         display = Display("East Wing")
         first = Artwork("A-101", "Starry Study", 400)
         second = Artwork("A-102", "Harbour Sketch", 250)
+        duplicate = Artwork("A-101", "Starry Copy", 100)
         display.add_artwork(first)
         display.add_artwork(second)
+        display.add_artwork(duplicate)
 
         self.assertTrue(display.remove_artwork("A-101"))
-        self.assertEqual(len(display.artworks), 1)
+        self.assertEqual(len(display.artworks), 2)
         self.assertIs(display.artworks[0], second)
+        self.assertIs(display.artworks[1], duplicate)
+        self.assertIsNot(display.artworks[0], first)
         self.assertFalse(display.remove_artwork("ZZZ"))
-        self.assertEqual(len(display.artworks), 1)
+        self.assertEqual(len(display.artworks), 2)
 
     def test_list_codes_and_total_insured_value(self):
         display = Display("East Wing")
@@ -78,6 +82,10 @@ class TestMuseumLoanDisplay(unittest.TestCase):
         display.add_artwork(third)
 
         self.assertEqual(display.list_codes(), ["A-101", "A-102", "A-103"])
+        codes = display.list_codes()
+        codes.append("FORGED")
+        self.assertEqual(display.list_codes(), ["A-101", "A-102", "A-103"])
+        self.assertEqual(len(display.artworks), 3)
         self.assertEqual(display.total_insured_value(), 800)
         self.assertTrue(display.remove_artwork("A-102"))
         self.assertEqual(display.list_codes(), ["A-101", "A-103"])

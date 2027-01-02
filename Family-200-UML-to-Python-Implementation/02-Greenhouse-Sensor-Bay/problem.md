@@ -15,8 +15,7 @@ order of their parameters, their methods, and the relationship between them.
 
 The diagram is the authoritative source for the required class structure. The
 `Class Specification`, `Required Methods`, and `Contract Legend` publish the
-behavior and relationship rules. Write your classes in the editor as
-submitted; the submitted file is the whole submission.
+behavior and relationship rules.
 
 In Python, implement each constructor using the special `__init__` method.
 The constructor names and parameter order shown in the UML diagram specify
@@ -33,7 +32,8 @@ passed in from outside.
 ### Sensor
 
 One temperature sensor owned by a bay. It stores its `interval` and starts
-with its own fresh empty `readings` list. A sensor can also be used alone.
+with its own fresh empty `readings` list. Although a Sensor can be created
+and used independently, each Bay creates and owns its own Sensor objects.
 
 ## Required Methods
 
@@ -116,7 +116,7 @@ classDiagram
 - Constraints / assumptions: `name` is a non-empty string, `sensor_count >=
   2`, `interval > 0`, `reading >= 0` (all whole numbers), `0 <= slot <
   sensor_count`; exactly two classes, no imports, no file handling, no
-  printing, the submitted file is the whole submission.
+  printing.
 
 ## Constraints
 
@@ -127,8 +127,6 @@ classDiagram
 - No two bays may share a `sensors` list, a `Sensor` object, or a `readings`
   list.
 - No file handling, no external data files, no printing from the classes.
-- Write your classes in the editor as submitted; the submitted file is the
-  whole submission.
 
 ## Example
 

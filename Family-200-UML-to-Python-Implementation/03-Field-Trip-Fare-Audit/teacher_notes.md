@@ -10,6 +10,11 @@ passed as a method parameter, actually invoked during the call, usable with
 different collaborators, and **not stored** as a permanent relationship.
 
 Band 2 (`OOP_ASSESSMENT_PROGRESSION.md` §3); `3/5` from Band 2's row in §4.
+Dependency arrows in the UML carry **no multiplicity**: supplying the policy
+as a method parameter, calling its exact `quote(trip)` method during that
+invocation, not retaining it as a permanent association, and accepting
+different collaborators on successive calls are **behavioral requirements**
+published in the Contract Legend.
 
 ## What Is Supplied vs What the Student Writes
 
@@ -95,4 +100,7 @@ diagram, or study-guide material is reproduced.
 
 `classroom_tested: false`. Draft for teacher review; no classroom run or
 logged-in LMS activity has been performed. Difficulty and timing are
-provisional.
+provisional. Mutation matrix: 5 named relationship mutations from blueprint
+§6.2, part of the 26 repository-wide mutation cases (2027-01-02
+reconciliation in `08-CHANGELOG.md`); the unfilled starter 0/10 check is
+tested separately, not counted as a relationship mutation.
